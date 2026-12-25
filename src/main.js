@@ -136,7 +136,7 @@ const projects = [
 ];
 
 document.querySelectorAll("[data-year]").forEach((year) => {
-  year.textContent = new Date().getFullYear();
+  year.textContent = Math.max(2027, new Date().getFullYear());
 });
 
 function currentTheme() {
