@@ -10,7 +10,7 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 - A short loading screen that prints the emblem in ASCII while the page and plaque get ready
 - Responsive light/dark layout themed after the VALORANT Champions Tour broadcast language, with original type and artwork
 - Accessible mobile navigation and contact dialogs with native focus trapping and Escape handling
-- Eight projects, led by professional work at SAHARA Las Vegas and including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
+- Eight projects, including professional work at SAHARA Las Vegas and a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
 - Employer-attributed career highlights and a dedicated Experience section with corrected chronology, visible outcomes, and native detail expanders
 - Personal background, grouped technical toolbox, and always-visible academic recognition
 - Résumé that opens in place from the Experience section (`/#resume`), and on its own at `/resume.html`. Both show an SVG rendered from `public/documents/jean-luc-peloquin-resume.pdf`; its LaTeX source is `resume-sahara.tex` in the private `forfun-experiments` repo; after replacing the PDF, run `npm run assets:resume` (needs Poppler)

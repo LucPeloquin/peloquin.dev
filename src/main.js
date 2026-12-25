@@ -48,16 +48,6 @@ if (bootScreen) {
 
 const projects = [
   {
-    visualIndex: 0,
-    kicker: "Enterprise systems · 2026 – Present",
-    title: "SAHARA Las Vegas",
-    description:
-      "As an automation and integration analyst, I build software for hotel and casino operations: full-stack applications that replace enterprise software, pipelines that keep POS, PMS, and CRM data in sync, and Azure AI agents that answer plain-language questions across finance, IT, and live hotel systems.",
-    focus: "Fitting each tool to the way the business already works, with monitoring that shows IT a failure before it reaches anyone else.",
-    inquiry: "Ask about this work",
-    tags: ["Full-stack applications", "System integration", "Azure AI", "Observability"],
-  },
-  {
     visualIndex: 1,
     kicker: "Computer vision",
     title: "VALORANT Barracks Vision",
@@ -132,6 +122,16 @@ const projects = [
     focus: "Reducing a repeated browser task to one action while keeping the result visible.",
     tags: ["JavaScript", "Chrome APIs", "Manifest V3", "Privacy"],
     href: "https://github.com/LucPeloquin/InstaDL",
+  },
+  {
+    visualIndex: 0,
+    kicker: "Enterprise systems · 2026 – Present",
+    title: "SAHARA Las Vegas",
+    description:
+      "As an automation and integration analyst, I build software for hotel and casino operations: full-stack applications that replace enterprise software, pipelines that keep POS, PMS, and CRM data in sync, and Azure AI agents that answer plain-language questions across finance, IT, and live hotel systems.",
+    focus: "Fitting each tool to the way the business already works, with monitoring that shows IT a failure before it reaches anyone else.",
+    inquiry: "Ask about this work",
+    tags: ["Full-stack applications", "System integration", "Azure AI", "Observability"],
   },
 ];
 
@@ -485,6 +485,14 @@ function renderProject(index, { focus = false } = {}) {
 projectViewToggle?.addEventListener("click", () => {
   setProjectView(workVisualStage.dataset.projectView !== "study");
 });
+
+// Populate the initial image without changing scroll position or the active section.
+if (projectImage && projectViewToggle) {
+  projectImage.src = projects[0].image;
+  projectImage.alt = projects[0].imageAlt;
+  projectCaption.textContent = projects[0].caption;
+  setProjectView(false);
+}
 
 const stackedTabs = window.matchMedia("(min-width: 1101px)");
 const syncTabOrientation = () => {
