@@ -8,6 +8,7 @@
 ## First-party material
 
 - `public/documents/jean-luc-peloquin-resume.pdf` is the user-supplied résumé, published unchanged. `public/documents/jean-luc-peloquin-resume.svg` is a vector rendering of its single page, made with Poppler (`npm run assets:resume`), and is what the site displays.
+- `public/documents/amt.pdf` is the team's senior-design poster for Automatic Music Transcription, restored unchanged from this repository's history. The résumé links to it, so keep its address.
 - `public/images/jean-luc.webp` is an optimized derivative of the portrait already tracked in this repository as `images/luc.jpg`.
 - `public/images/jean-luc-current.webp` is an optimized derivative of `images/image.png`.
 - `public/images/projects/music-transcription.svg` is an original illustrative audio → MIDI → notation pipeline authored for the December 2023 team project. It is not an application screenshot, recording, or claim about transcription accuracy. It remains available through the “View pipeline diagram” control alongside an original procedural waveform. The waveform is illustrative and uses no recording or live transcription data.
