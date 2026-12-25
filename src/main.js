@@ -336,11 +336,24 @@ if (aboutSection && capabilityList && "IntersectionObserver" in window) {
 // The résumé opens in place, from the Experience button or any link to #resume.
 const resumePanel = document.querySelector("[data-resume-panel]");
 const resumeToggle = document.querySelector("[data-resume-toggle]");
+const resumeDownload = document.querySelector("[data-resume-download]");
+const resumeFrame = document.querySelector("[data-resume-frame]");
+let resumeCloseTimer;
+
+// The X shows while the pointer is over the résumé, and for five seconds after it leaves.
+function showResumeClose({ linger = true } = {}) {
+  window.clearTimeout(resumeCloseTimer);
+  resumeFrame.classList.add("is-close-visible");
+  if (linger) resumeCloseTimer = window.setTimeout(() => resumeFrame.classList.remove("is-close-visible"), 5000);
+}
 
 function setResumeOpen(open) {
   resumePanel.hidden = !open;
   resumeToggle.setAttribute("aria-expanded", String(open));
-  resumeToggle.textContent = open ? "Close résumé" : "View résumé";
+  // Once open, the same spot offers the download instead.
+  resumeToggle.hidden = open;
+  resumeDownload.hidden = !open;
+  if (open) showResumeClose();
   if (!open && window.location.hash === "#resume") {
     window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
   }
@@ -351,8 +364,11 @@ if (resumePanel) {
   let linkedFrom = null;
   resumeToggle.addEventListener("click", () => {
     linkedFrom = null;
-    setResumeOpen(resumePanel.hidden);
+    setResumeOpen(true);
+    resumeDownload.focus({ preventScroll: true });
   });
+  resumeFrame.addEventListener("pointerenter", () => showResumeClose({ linger: false }));
+  resumeFrame.addEventListener("pointerleave", () => showResumeClose());
   document.querySelector("[data-resume-close]").addEventListener("click", () => {
     setResumeOpen(false);
     // The button being pressed has just gone, so return to the one that opened it.

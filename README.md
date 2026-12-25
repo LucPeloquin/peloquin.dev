@@ -13,7 +13,7 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 - Eight projects, including professional work at SAHARA Las Vegas and a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
 - Employer-attributed career highlights and a dedicated Experience section with corrected chronology, visible outcomes, and native detail expanders
 - Personal background, grouped technical toolbox, and always-visible academic recognition
-- Résumé that opens in place from the Experience section (`/#resume`), and on its own at `/resume.html`. Both show an SVG rendered from `public/documents/jean-luc-peloquin-resume.pdf`; its LaTeX source is `resume-sahara.tex` in the private `forfun-experiments` repo; after replacing the PDF, run `npm run assets:resume` (needs Poppler)
+- Résumé that opens in place from the Experience section (`/#resume`) with a PDF download, and on its own at `/resume.html`. Both show an SVG rendered from `public/documents/jean-luc-peloquin-resume.pdf`; its LaTeX source is `resume-sahara.tex` in the private `forfun-experiments` repo; after replacing the PDF, run `npm run assets:resume` (needs Poppler)
 - Work-first navigation, concise project build notes, a VALORANT Barracks Vision research image, optional 3D studies, and a manual two-photo About Me gallery
 - Optimized WebP portraits and deterministic ASCII/SVG/GLB logo assets
 - Self-hosted Satoshi and FK Grotesk SemiMono, tracked by a deterministic local manifest, with an original display face

@@ -615,10 +615,7 @@ html.booting .reticle { animation-play-state: paused; }
 .recognition-list strong { font-weight: 400; }
 .recognition-list span { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 
-.platforms,
 .toolbox { margin-top: 96px; }
-.platform-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-.platform-list li { color: var(--gold-text); font-family: var(--grotesk); font-size: clamp(1.25rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .toolbox-heading { display: grid; grid-template-columns: 5fr 7fr; gap: 4px 48px; align-items: baseline; padding-bottom: 24px; }
 .toolbox-heading h3 { font-size: 28px; letter-spacing: -0.01em; line-height: 36px; }
 .toolbox-heading p { color: var(--secondary); }
@@ -783,7 +780,28 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
 .resume-help { margin-top: 8px; color: var(--secondary); }
 .resume-sheet { width: 100%; max-width: 960px; height: auto; margin-inline: auto; background: #fff; }
 .resume-page .resume-sheet { margin-top: 32px; }
-.resume-inline { display: grid; gap: 24px; justify-items: center; margin-bottom: 48px; }
+.resume-inline { margin-bottom: 48px; }
+.resume-frame { max-width: 960px; margin-inline: auto; }
+/* Sticks below the header, so it stays in reach however far down the page you are. */
+.resume-close {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--header-height) + 16px);
+  margin: 0 16px -40px auto;
+  background: #171717;
+  color: #fff;
+  font-size: 24px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 200ms var(--ease), background-color 150ms var(--ease);
+}
+.resume-close:hover { background: var(--violet); }
+.is-close-visible .resume-close,
+.resume-close:focus-visible { opacity: 1; }
+/* Touch screens have no hover to bring it back, so there it stays. */
+@media (hover: none) {
+  .resume-close { margin: 8px 8px -40px auto; opacity: 1; transform: translateY(8px); }
+}
 
 .legal-page { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
 .legal-copy { display: grid; gap: 40px; max-width: 64ch; }
@@ -846,7 +864,6 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
 
   .employment-card { padding-block: 32px; }
   .capabilities-intro,
-  .platforms,
   .toolbox { margin-top: 64px; }
   .capability { gap: 16px; }
   .closing { padding: 104px 32px 72px; }
