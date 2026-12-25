@@ -7,7 +7,7 @@
       name="description"
       content="Jean-Luc Peloquin is a software engineer building business integrations, workflow automation, data pipelines, and interactive products. Based in Las Vegas."
     />
-    <meta name="theme-color" content="#171717" />
+    <meta name="theme-color" content="#141316" />
     <link rel="preload" href="./brand/vct22/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./brand/tour/peloquin-block.ttf" as="font" type="font/ttf" crossorigin />
     <meta property="og:type" content="website" />
@@ -16,10 +16,10 @@
       property="og:description"
       content="Software that connects business systems, automates manual work, and makes data useful. Explore projects and experience from Jean-Luc Peloquin."
     />
-    <meta property="og:image" content="https://peloquin.dev/og-card.png" />
+    <meta property="og:image" content="https://peloquin.dev/og-card.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jean-Luc Peloquin portfolio — automation, integrations, data pipelines, and interactive software" />
+    <meta property="og:image:alt" content="Jean-Luc Peloquin, software engineer in Las Vegas, beside an engraved metal plaque on violet foil" />
     <meta property="og:url" content="https://peloquin.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://peloquin.dev/" />
@@ -94,11 +94,18 @@
         <figure class="artifact-stage" data-artifact-stage>
           <img class="artifact-poster" src="./logo-inverted.svg" width="512" height="512" alt="" aria-hidden="true" />
           <svg class="reticle" viewBox="-200 -200 400 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="reticle-gold" gradientUnits="userSpaceOnUse" x1="-170" y1="-114" x2="-114" y2="-170">
+                <stop offset="0" stop-color="#a27e42" />
+                <stop offset="0.6" stop-color="#d9b975" />
+                <stop offset="1" stop-color="#f3e6a6" />
+              </linearGradient>
+            </defs>
             <path id="reticle-corner" d="M-170 -114V-140L-140 -170H-114V-151H-132L-151 -132V-114Z" />
             <use href="#reticle-corner" transform="scale(-1 1)" />
             <use href="#reticle-corner" transform="scale(1 -1)" />
             <use href="#reticle-corner" transform="scale(-1 -1)" />
-            <path d="M-1 -194h2v44h-2zM-1 150h2v44h-2zM-194 -1h44v2h-44zM150 -1h44v2h-44z" />
+            <path fill="#d9b975" d="M-1 -194h2v44h-2zM-1 150h2v44h-2zM-194 -1h44v2h-44zM150 -1h44v2h-44z" />
           </svg>
           <canvas
             id="artifact-canvas"

@@ -36,15 +36,15 @@
 }
 
 /*
- * Palette from the Champions Tour references: one hot red on charcoal and
- * off-white, with the Champions gold for figures and the contact card.
- * --red is for fills; --red-text is the version that stays readable as small type.
+ * Palette from the Champions Tour references: Chamber Card gold as the metal
+ * (frames, rules, figures) and Masters violet for anything selected or pressable.
+ * --violet is for fills; --violet-text is the version that stays readable as small type.
  */
 :root {
   color-scheme: light;
-  --paper: #f1f1ef;
+  --paper: #f3f2f4;
   --raised: #ffffff;
-  --panel: #e2e2df;
+  --panel: #e4e2e7;
   --ink: #171717;
   --secondary: #4f4f4b;
   --muted: #6a6a65;
@@ -52,11 +52,12 @@
   --soft-line: rgba(23, 23, 22, 0.14);
   --gold: #c5b174;
   --gold-text: #6f5c22;
-  --signal: var(--red);
-  --red: #dc3030;
-  --red-deep: #b92323;
-  --red-text: #b92323;
-  --on-red: #ffffff;
+  --signal: var(--violet);
+  --violet: #6b41c9;
+  --violet-deep: #57319f;
+  --violet-text: #5b34b0;
+  --on-violet: #ffffff;
+  --magenta: #b4286a;
   --on-gold: #171717;
 
   --sans: "Satoshi Local", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -73,16 +74,16 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #171717;
-  --raised: #202020;
-  --panel: #2b2b2b;
+  --paper: #141316;
+  --raised: #1d1c20;
+  --panel: #29272e;
   --ink: #f0f0f0;
   --secondary: #b8b8b8;
   --muted: #969696;
   --line: rgba(240, 240, 240, 0.16);
   --soft-line: rgba(240, 240, 240, 0.16);
   --gold-text: #c5b174;
-  --red-text: #f4605a;
+  --violet-text: #ab8ff2;
 }
 
 @media (max-width: 760px) {

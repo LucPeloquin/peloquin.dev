@@ -73,7 +73,7 @@ src/work-visual.js      Shared Three.js renderer, controls, morphing, and lifecy
 src/work-visual-states.js  Deterministic eight-scene procedural definitions
 scripts/logo-model.mjs  Deterministic alpha-to-ASCII/SVG/GLB generator and validator
 scripts/display-font.mjs  Draws the octagonal display face (public/brand/tour)
-scripts/hero-art.py       Generates the hero artwork and contour lines (needs numpy and Pillow)
+scripts/hero-art.py       Generates the hero, closing and contour artwork (needs numpy and Pillow)
 scripts/vct22-assets.mjs  Deterministic local font/glyph/light-mask manifest generator and validator
 scripts/check-work-visuals.mjs  Procedural scene and attribution validator
 scripts/check-capability-visuals.mjs  Capability renderer and hero-asset validator

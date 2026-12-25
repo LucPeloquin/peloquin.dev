@@ -38,7 +38,7 @@
 .visual-vision {
   --vision-paper: #eff1ea;
   --vision-signal: var(--gold);
-  --vision-gold: var(--red);
+  --vision-gold: var(--violet);
   --vision-field: #121614;
   isolation: isolate;
   background: #282d2a;

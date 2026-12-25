@@ -60,7 +60,7 @@ const MIN_FRAMING_ASPECT = 0.72;
 const PALETTES = {
   light: {
     structure: 0x545b57,
-    signal: 0xdc3030,
+    signal: 0x7a50dc,
     gold: 0xc5b174,
     points: 0x171717,
     topology: 0x68736c,
@@ -71,7 +71,7 @@ const PALETTES = {
   },
   dark: {
     structure: 0xd6dbd5,
-    signal: 0xdc3030,
+    signal: 0x7a50dc,
     gold: 0xc5b174,
     points: 0xffffff,
     topology: 0x9ba49e,
