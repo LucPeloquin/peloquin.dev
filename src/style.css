@@ -273,7 +273,7 @@ main { overflow-x: clip; }
   margin-right: calc(100% - 50vw + 24px);
 }
 .artifact-stage::before {
-  --slip: 64px;
+  --slip: 6%; /* The reticle starts at 7.5%, so it always lands on the artwork. */
   position: absolute;
   inset: 0;
   background: #171717 url("/brand/tour/hero-art.webp") center / cover;
@@ -739,7 +739,6 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
   .hero-copy { padding-block: 48px 8px; }
   .hero h1 { font-size: clamp(3rem, 17vw, 6rem); }
   .artifact-stage { min-height: 0; height: 360px; margin: 32px calc(var(--gutter) * -1) 0; }
-  .artifact-stage::before { --slip: 32px; }
   .practice { grid-template-columns: minmax(0, 1fr); gap: 16px; border-top: 0; }
 
   .career-highlights { padding-top: 40px; }
