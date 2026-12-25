@@ -660,9 +660,13 @@ html.booting .reticle { animation-play-state: paused; }
   color: var(--muted);
   font-size: 15px;
 }
-.site-footer nav,
-.footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.site-footer nav { margin-left: auto; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-left: auto; }
+.footer-icon { display: grid; place-items: center; width: 40px; height: 40px; }
+.footer-icon + .footer-icon { margin-left: -12px; }
+/* Masks, so the icons take the text color in either theme. */
+.footer-icon span { width: 20px; height: 20px; background: currentColor; }
+.icon-github { mask: url("/images/icons/github.svg") center / contain no-repeat; }
+.icon-linkedin { mask: url("/images/icons/linkedin.svg") center / contain no-repeat; }
 .site-footer a,
 .legal-footer a { padding-block: 8px; }
 .site-footer a:hover,
@@ -870,7 +874,8 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
   .profile-photo-track { aspect-ratio: 1; }
 
   .site-footer { flex-direction: column; align-items: flex-start; }
-  .site-footer nav { margin-left: 0; }
+  .footer-links { margin-left: 0; }
+  .footer-icon:first-child { margin-left: -10px; }
 
   .resume-page,
   .legal-page { padding-block: 40px 64px; }
@@ -890,6 +895,7 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
   .work-index button[aria-selected="true"] { background: Highlight; forced-color-adjust: none; }
   .work-index button[aria-selected="true"] :is(strong, small) { color: HighlightText; }
   .desktop-nav a[data-brand-active="true"]::after { background: Highlight; }
+  .footer-icon span { background: LinkText; forced-color-adjust: none; }
   .theme-icon { border-color: ButtonText; background: linear-gradient(90deg, ButtonText 50%, transparent 50%); forced-color-adjust: none; }
 }
 

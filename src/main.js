@@ -333,7 +333,7 @@ if (aboutSection && capabilityList && "IntersectionObserver" in window) {
   loadCapabilityVisuals();
 }
 
-// The résumé opens in place, from the Experience button or any link to #resume.
+// The résumé opens in place, from the Experience button or a link to /#resume.
 const resumePanel = document.querySelector("[data-resume-panel]");
 const resumeToggle = document.querySelector("[data-resume-toggle]");
 const resumeDownload = document.querySelector("[data-resume-download]");
@@ -361,9 +361,7 @@ function setResumeOpen(open) {
 
 // The privacy page loads this script too, without a résumé panel.
 if (resumePanel) {
-  let linkedFrom = null;
   resumeToggle.addEventListener("click", () => {
-    linkedFrom = null;
     setResumeOpen(true);
     resumeDownload.focus({ preventScroll: true });
   });
@@ -375,25 +373,8 @@ if (resumePanel) {
     resumeToggle.focus({ preventScroll: true });
     resumeToggle.scrollIntoView({ block: "center", behavior: "instant" });
   });
-  document.querySelectorAll('a[href="#resume"]').forEach((link) => {
-    // Opened before the browser follows the link, so there is something to scroll to.
-    link.addEventListener("click", () => {
-      if (!resumePanel.hidden) return;
-      linkedFrom = window.scrollY;
-      setResumeOpen(true);
-    });
-  });
   const openLinkedResume = () => {
-    if (window.location.hash !== "#resume") {
-      // Going back from a résumé link: close it so the old scroll position fits the page again.
-      if (linkedFrom !== null && !resumePanel.hidden) {
-        const top = linkedFrom;
-        setResumeOpen(false);
-        window.scrollTo({ top, behavior: "instant" });
-      }
-      return;
-    }
-    if (!resumePanel.hidden) return;
+    if (window.location.hash !== "#resume" || !resumePanel.hidden) return;
     setResumeOpen(true);
     resumePanel.scrollIntoView({ behavior: "instant" });
   };
