@@ -27,28 +27,41 @@
   src: url("/brand/vct22/fonts/fk-grotesk-semi-mono-bold.otf") format("opentype");
 }
 
+@font-face {
+  font-family: "Peloquin Block";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/brand/tour/peloquin-block.ttf") format("truetype");
+}
+
 /*
- * Palette: graphite neutrals around the machined plaque, with the logo's brass
- * as the only accent. The corner cut comes from the frame inside the mark.
+ * Palette from the Champions Tour references: one hot red on charcoal and
+ * off-white, with the Champions gold for figures and the contact card.
+ * --red is for fills; --red-text is the version that stays readable as small type.
  */
 :root {
   color-scheme: light;
-  --paper: #f6f6f3;
+  --paper: #f1f1ef;
   --raised: #ffffff;
-  --panel: #e9e9e5;
-  --ink: #171716;
+  --panel: #e2e2df;
+  --ink: #171717;
   --secondary: #4f4f4b;
   --muted: #6a6a65;
   --line: rgba(23, 23, 22, 0.14);
   --soft-line: rgba(23, 23, 22, 0.14);
   --gold: #c5b174;
   --gold-text: #6f5c22;
-  --signal: var(--gold);
+  --signal: var(--red);
   --red: #dc3030;
-  --on-gold: #171716;
+  --red-deep: #b92323;
+  --red-text: #b92323;
+  --on-red: #ffffff;
+  --on-gold: #171717;
 
   --sans: "Satoshi Local", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: var(--sans);
+  --display: "Peloquin Block", var(--sans);
+  --grotesk: "FK Grotesk SemiMono Local", var(--sans);
   --mono: "FK Grotesk SemiMono Local", "SFMono-Regular", Consolas, monospace;
 
   --cut: 8px;
@@ -60,15 +73,16 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #131313;
-  --raised: #1c1c1b;
-  --panel: #262625;
-  --ink: #ededea;
-  --secondary: #b0b0ab;
-  --muted: #8d8d88;
-  --line: rgba(237, 237, 234, 0.12);
-  --soft-line: rgba(237, 237, 234, 0.12);
+  --paper: #171717;
+  --raised: #202020;
+  --panel: #2b2b2b;
+  --ink: #f0f0f0;
+  --secondary: #b8b8b8;
+  --muted: #969696;
+  --line: rgba(240, 240, 240, 0.16);
+  --soft-line: rgba(240, 240, 240, 0.16);
   --gold-text: #c5b174;
+  --red-text: #f4605a;
 }
 
 @media (max-width: 760px) {

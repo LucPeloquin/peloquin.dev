@@ -8,7 +8,7 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 - One lazy-loaded Three.js capability renderer that scissor-renders four original automation, vision, data, and interface scenes through a shared WebGL context
 - One lazy-loaded Three.js Selected Work canvas with eight deterministic project scenes, smooth transitions between all eight scenes, orbit/zoom controls, adaptive themes, reduced-motion rendering, and CSS fallbacks
 - Live 20-week public GitHub push-activity view with an accessible, network-safe fallback
-- Responsive light/dark editorial layout with one accent color and a local-time line beside the contact button
+- Responsive light/dark layout themed after the VALORANT Champions Tour broadcast language, with original type and artwork
 - Accessible mobile navigation and contact dialogs with native focus trapping and Escape handling
 - Eight projects, including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
 - Employer-attributed career highlights and a dedicated Experience section with corrected chronology, visible outcomes, and native detail expanders
@@ -72,6 +72,8 @@ src/capability-visuals.js  Shared four-scene Three.js capability renderer
 src/work-visual.js      Shared Three.js renderer, controls, morphing, and lifecycle
 src/work-visual-states.js  Deterministic eight-scene procedural definitions
 scripts/logo-model.mjs  Deterministic alpha-to-ASCII/SVG/GLB generator and validator
+scripts/display-font.mjs  Draws the octagonal display face (public/brand/tour)
+scripts/hero-art.py       Generates the hero artwork and contour lines (needs numpy and Pillow)
 scripts/vct22-assets.mjs  Deterministic local font/glyph/light-mask manifest generator and validator
 scripts/check-work-visuals.mjs  Procedural scene and attribution validator
 scripts/check-capability-visuals.mjs  Capability renderer and hero-asset validator

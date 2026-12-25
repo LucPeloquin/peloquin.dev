@@ -50,9 +50,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 
 [hidden] { display: none !important; }
 
-::selection { background: var(--gold); color: var(--on-gold); }
+::selection { background: var(--red); color: var(--on-red); }
 
-:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; }
 
 .skip-link {
   position: fixed;
@@ -60,11 +60,14 @@ img, svg, canvas { display: block; max-width: 100%; }
   top: 8px;
   left: 8px;
   padding: 12px 20px;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--red);
+  color: var(--on-red);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+
+/* Full-bleed panels reach past the page column. */
+main { overflow-x: clip; }
 
 /* Shared pieces */
 
@@ -88,8 +91,6 @@ img, svg, canvas { display: block; max-width: 100%; }
 .button,
 .icon-button,
 .brand-mark,
-.project-poster,
-.profile-photo,
 .capability-visual,
 .work-index button,
 .project-view-toggle,
@@ -110,8 +111,8 @@ img, svg, canvas { display: block; max-width: 100%; }
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
 }
 .button:active { transform: scale(0.98); }
-.button-primary { background: var(--gold); color: var(--on-gold); }
-.button-primary:hover { background: color-mix(in srgb, var(--gold) 88%, #fff); }
+.button-primary { background: var(--red); color: var(--on-red); font-weight: 700; }
+.button-primary:hover { background: var(--red-deep); }
 .button-quiet { background: var(--panel); }
 .button-quiet:hover { background: color-mix(in srgb, var(--panel) 90%, var(--ink)); }
 
@@ -125,6 +126,14 @@ img, svg, canvas { display: block; max-width: 100%; }
   transition: background-color 150ms var(--ease);
 }
 .icon-button:hover { background: var(--panel); }
+
+/* A scoreboard edge: square top under a red rule, cut corners below. */
+.project-poster,
+.profile-photo {
+  border-top: 4px solid var(--red);
+  border-radius: 0 0 calc(var(--cut) * 2) calc(var(--cut) * 2);
+  corner-shape: bevel;
+}
 
 /* Short lists set as running text, so names keep their own capitalization. */
 .run-in { color: var(--secondary); }
@@ -156,12 +165,13 @@ img, svg, canvas { display: block; max-width: 100%; }
   place-items: center;
   width: 40px;
   height: 40px;
-  background: #131313;
+  background: #171717;
 }
 .brand-mark img { width: 34px; height: 34px; object-fit: contain; }
 
 .desktop-nav { display: flex; gap: 24px; margin-inline: auto 16px; }
 .desktop-nav a {
+  position: relative;
   padding-block: 8px;
   color: var(--secondary);
   font-size: 16px;
@@ -170,6 +180,16 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 .desktop-nav a:hover,
 .desktop-nav a[data-brand-active="true"] { color: var(--ink); }
+
+.desktop-nav a[data-brand-active="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: calc((40px - var(--header-height)) / 2 - 1px);
+  left: 0;
+  height: 4px;
+  background: var(--red);
+  content: "";
+}
 
 .site-header .button { min-height: 40px; padding-inline: 16px; }
 .menu-trigger { display: none; }
@@ -208,10 +228,19 @@ img, svg, canvas { display: block; max-width: 100%; }
 .section-head h2,
 .profile-body h2,
 .closing h2 {
-  font-size: clamp(2.125rem, 3.6vw, 3rem);
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.04;
 }
+
+/* Names and titles inside sections use the broadcast grotesque. */
+.project-copy h3,
+.employment-meta h3,
+.capability-copy h3,
+.profile-details h3,
+.toolbox-heading h3,
+.legal-copy h2 { font-family: var(--grotesk); font-weight: 700; }
 .section-head p { max-width: 60ch; padding-top: 8px; color: var(--secondary); font-size: 18px; }
 
 /* Hero */
@@ -227,30 +256,60 @@ img, svg, canvas { display: block; max-width: 100%; }
 .hero-copy { align-self: center; padding-block: 48px; }
 
 .hero h1 {
-  max-width: 6em;
-  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
-  letter-spacing: -0.03em;
-  line-height: 1;
+  max-width: 5em;
+  font-family: var(--display);
+  font-size: clamp(3.25rem, 8.4vw, 7.25rem);
+  font-weight: 400;
+  line-height: 0.92;
 }
 .hero-role { margin-top: 24px; font-size: 20px; line-height: 28px; }
 .hero-intro { max-width: 34em; margin-top: 12px; color: var(--secondary); font-size: 18px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-.artifact-stage { position: relative; min-height: 440px; }
-#artifact-canvas {
+/* The artwork runs to the window edge and its left edge slips, like a cut between two frames. */
+.artifact-stage {
+  position: relative;
+  min-height: 440px;
+  margin-right: calc(100% - 50vw + 24px);
+}
+.artifact-stage::before {
+  --slip: 64px;
+  position: absolute;
+  inset: 0;
+  background: #171717 url("/brand/tour/hero-art.webp") center / cover;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slip) 100%, var(--slip) 66%, 0 66%);
+  content: "";
+  animation: frame-cut 700ms var(--ease) backwards;
+}
+@keyframes frame-cut {
+  from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 66%, 100% 66%); }
+}
+.reticle {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  fill: #f0f0f0;
+  pointer-events: none;
+  animation: reticle-lock 600ms 250ms var(--ease) backwards;
+}
+@keyframes reticle-lock {
+  from { opacity: 0; transform: scale(1.2); }
+}
+#artifact-canvas {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
   opacity: 0;
   touch-action: pan-y;
   transition: opacity 400ms var(--ease);
 }
 .artifact-poster {
   position: absolute;
-  inset: 12%;
-  width: 76%;
-  height: 76%;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
   object-fit: contain;
   transition: opacity 400ms var(--ease);
 }
@@ -279,11 +338,12 @@ img, svg, canvas { display: block; max-width: 100%; }
   gap: 32px;
   margin-top: 16px;
 }
-.career-highlight { display: flex; flex-direction: column; }
+.career-highlight { display: flex; flex-direction: column; padding-top: 24px; border-top: 1px solid var(--line); }
 .career-highlight strong {
+  color: var(--gold-text);
+  font-family: var(--display);
   font-size: clamp(2.25rem, 3.6vw, 3rem);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
   line-height: 1.12;
 }
 .career-highlight p { max-width: 25ch; margin-top: 12px; color: var(--secondary); line-height: 1.5; }
@@ -305,9 +365,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 .work-index strong { color: var(--secondary); font-weight: 400; line-height: 24px; }
 .work-index small { color: var(--muted); font-size: 14px; line-height: 20px; }
 .work-index button:hover strong { color: var(--ink); }
-.work-index button[aria-selected="true"] { background: var(--panel); }
-.work-index button[aria-selected="true"] strong { color: var(--ink); font-weight: 500; }
-.work-index button[aria-selected="true"] small { color: var(--secondary); }
+.work-index button[aria-selected="true"] { background: var(--red); }
+.work-index button[aria-selected="true"] strong { color: var(--on-red); font-weight: 700; }
+.work-index button[aria-selected="true"] small { color: var(--on-red); }
 
 .project-panel { display: grid; gap: 32px; min-width: 0; }
 
@@ -487,10 +547,21 @@ img, svg, canvas { display: block; max-width: 100%; }
 
 /* Closing */
 
-.closing { padding-bottom: var(--section-gap); }
-.closing h2 { max-width: 18em; }
+/* The one flat field of red, cut on the same slip as the hero. */
+.closing {
+  max-width: none;
+  margin-top: var(--section-gap);
+  padding: 112px max(var(--gutter), calc((100% - 1280px) / 2)) 96px;
+  background: var(--red);
+  color: var(--on-red);
+  clip-path: polygon(0 0, 50% 0, 50% 32px, 100% 32px, 100% 100%, 0 100%);
+}
+.closing h2 { max-width: 15em; color: #171717; font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 0.98; }
+.closing .button { background: #171717; }
+.closing .button:hover { background: #2b2b2b; }
+.closing :focus-visible { outline-color: #fff; }
 .closing-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-.closing-meta p { color: var(--muted); font-variant-numeric: tabular-nums; }
+.closing-meta p { font-variant-numeric: tabular-nums; }
 
 .site-footer,
 .legal-footer {
@@ -532,13 +603,43 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
 }
 
 .dialog-topline { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); margin-right: -8px; }
-.dialog-topline h2 { font-size: 20px; }
+.dialog-topline h2 { font-family: var(--display); font-size: 24px; font-weight: 400; }
 .dialog-topline .icon-button { font-size: 24px; }
 
 .site-menu nav { display: grid; margin-top: 16px; }
 .site-menu nav :is(a, button) { padding-block: 12px; border-top: 1px solid var(--line); font-size: 24px; line-height: 32px; }
 .menu-footer { display: flex; justify-content: space-between; margin-top: 24px; color: var(--secondary); font-size: 16px; }
 .menu-footer > * { padding-block: 8px; }
+
+/* The contact panel is a card: charcoal in both themes, gold frame, elevation lines. */
+.contact-drawer {
+  --raised: #171717;
+  --ink: #f0f0f0;
+  --secondary: #b8b8b8;
+  --line: rgba(197, 177, 116, 0.3);
+  --red-text: #f4605a;
+  isolation: isolate;
+  padding: 24px 40px 40px;
+}
+.contact-drawer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgba(197, 177, 116, 0.12) 30%, rgba(197, 177, 116, 0.5));
+  mask: url("/brand/tour/contours.webp") center / cover;
+  content: "";
+}
+.contact-drawer::after {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--gold);
+  border-radius: calc(var(--cut) * 3);
+  corner-shape: bevel;
+  content: "";
+  pointer-events: none;
+}
+.contact-drawer .button-primary { background: var(--gold); color: var(--on-gold); }
+.contact-drawer .button-primary:hover { background: #d6c58f; }
 
 .contact-rows { margin-top: 16px; }
 .contact-row {
@@ -580,7 +681,7 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
 .resume-page,
 .legal-page { padding-block: 64px 96px; }
 .resume-heading h1,
-.legal-title h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.02em; line-height: 1.08; }
+.legal-title h1 { font-family: var(--display); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 400; line-height: 1; }
 .resume-heading > p,
 .legal-title > p { margin-top: 12px; color: var(--secondary); }
 .resume-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 32px; }
@@ -636,8 +737,10 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
 
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
   .hero-copy { padding-block: 48px 8px; }
-  .artifact-stage { min-height: 0; height: 320px; }
-  .practice { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .hero h1 { font-size: clamp(3rem, 17vw, 6rem); }
+  .artifact-stage { min-height: 0; height: 360px; margin: 32px calc(var(--gutter) * -1) 0; }
+  .artifact-stage::before { --slip: 32px; }
+  .practice { grid-template-columns: minmax(0, 1fr); gap: 16px; border-top: 0; }
 
   .career-highlights { padding-top: 40px; }
   .career-highlight-list,
@@ -652,6 +755,7 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
   .capabilities-intro,
   .toolbox { margin-top: 64px; }
   .capability { gap: 16px; }
+  .closing { padding-block: 88px 64px; }
   .profile-photo-track { aspect-ratio: 1; }
 
   .site-footer { flex-direction: column; align-items: flex-start; }
@@ -667,7 +771,7 @@ dialog[open] { transition: transform 300ms var(--ease), opacity 300ms var(--ease
   html { scroll-behavior: auto; }
   *,
   *::before,
-  *::after { transition-duration: 0.001ms !important; }
+  *::after { animation: none !important; transition-duration: 0.001ms !important; }
 }
 
 @media print {

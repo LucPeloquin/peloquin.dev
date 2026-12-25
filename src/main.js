@@ -140,7 +140,7 @@ function syncThemeControls() {
   });
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
-    currentTheme() === "dark" ? "#131313" : "#f6f6f3",
+    currentTheme() === "dark" ? "#171717" : "#f1f1ef",
   );
 }
 

@@ -7,8 +7,9 @@
       name="description"
       content="Jean-Luc Peloquin is a software engineer building business integrations, workflow automation, data pipelines, and interactive products. Based in Las Vegas."
     />
-    <meta name="theme-color" content="#131313" />
+    <meta name="theme-color" content="#171717" />
     <link rel="preload" href="./brand/vct22/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./brand/tour/peloquin-block.ttf" as="font" type="font/ttf" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jean-Luc Peloquin — Software Engineer" />
     <meta
@@ -92,6 +93,13 @@
 
         <figure class="artifact-stage" data-artifact-stage>
           <img class="artifact-poster" src="./logo-inverted.svg" width="512" height="512" alt="" aria-hidden="true" />
+          <svg class="reticle" viewBox="-200 -200 400 400" aria-hidden="true">
+            <path id="reticle-corner" d="M-170 -114V-140L-140 -170H-114V-151H-132L-151 -132V-114Z" />
+            <use href="#reticle-corner" transform="scale(-1 1)" />
+            <use href="#reticle-corner" transform="scale(1 -1)" />
+            <use href="#reticle-corner" transform="scale(-1 -1)" />
+            <path d="M-1 -194h2v44h-2zM-1 150h2v44h-2zM-194 -1h44v2h-44zM150 -1h44v2h-44z" />
+          </svg>
           <canvas
             id="artifact-canvas"
             width="960"

@@ -6,14 +6,15 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>
-      :root { color-scheme: light; --paper: #f6f6f3; --ink: #171716; --secondary: #4f4f4b; }
-      :root[data-theme="dark"] { color-scheme: dark; --paper: #131313; --ink: #ededea; --secondary: #b0b0ab; }
+      @font-face { font-family: "Peloquin Block"; src: url("/brand/tour/peloquin-block.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+      :root { color-scheme: light; --paper: #f1f1ef; --ink: #171717; --secondary: #4f4f4b; }
+      :root[data-theme="dark"] { color-scheme: dark; --paper: #171717; --ink: #f0f0f0; --secondary: #b8b8b8; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; }
       .not-found { display: grid; min-height: 100svh; align-content: center; justify-items: start; padding: 32px; max-width: 1280px; margin: auto; }
-      h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.08; }
+      h1 { margin: 0; font-family: "Peloquin Block", sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 400; line-height: 1; }
       p { margin: 16px 0 32px; color: var(--secondary); }
-      a { padding: 12px 20px; border-radius: 8px; corner-shape: bevel; background: #c5b174; color: #171716; font-weight: 500; text-decoration: none; }
+      a { padding: 12px 20px; border-radius: 8px; corner-shape: bevel; background: #dc3030; color: #fff; font-weight: 700; text-decoration: none; }
       a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
     </style>
     <title>Not found — Jean-Luc Peloquin</title>

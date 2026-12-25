@@ -4,7 +4,7 @@ const themeButton = document.querySelector("[data-theme-toggle]");
 function syncTheme() {
   const dark = root.dataset.theme === "dark";
   themeButton?.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#131313" : "#ffffff");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#171717" : "#ffffff");
 }
 
 themeButton?.addEventListener("click", () => {
