@@ -5,12 +5,10 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 ## Highlights
 
 - Machined-metal Three.js plaque generated from the exact supplied alpha mask, with real recessed engraving, restrained tilt, scroll response, mobile quality controls, offscreen pausing, and an exact SVG fallback
-- Terminal-style startup screen with a deterministic 64×40 ASCII rendition of that same authoritative logo mask
-- Enhanced silver/graphite 3D relief of the supplied eye mark behind the full hero name
 - One lazy-loaded Three.js capability renderer that scissor-renders four original automation, vision, data, and interface scenes through a shared WebGL context
 - One lazy-loaded Three.js Selected Work canvas with eight deterministic project scenes, smooth transitions between all eight scenes, orbit/zoom controls, adaptive themes, reduced-motion rendering, and CSS fallbacks
 - Live 20-week public GitHub push-activity view with an accessible, network-safe fallback
-- Responsive light/dark editorial layout with a live Las Vegas clock
+- Responsive light/dark editorial layout with one accent color and a local-time line beside the contact button
 - Accessible mobile navigation and contact dialogs with native focus trapping and Escape handling
 - Eight projects, including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
 - Employer-attributed career highlights and a dedicated Experience section with corrected chronology, visible outcomes, and native detail expanders
@@ -78,9 +76,10 @@ scripts/vct22-assets.mjs  Deterministic local font/glyph/light-mask manifest gen
 scripts/check-work-visuals.mjs  Procedural scene and attribution validator
 scripts/check-capability-visuals.mjs  Capability renderer and hero-asset validator
 src/generated/          Generated ASCII logo module
-src/brand-system.js      Section lighting, glyph placement, theme, and lifecycle controller
-src/brand-system.css     Local VCT22-inspired type and visual-system overrides
-src/style.css           Design system and responsive layouts
+src/brand-system.js      Active-section tracking for navigation
+src/brand-system.css     Font faces and design tokens (color, spacing, corner cut)
+src/style.css           Layout and components
+src/visual-fallbacks.css  Static artwork shown when WebGL is unavailable
 public/                 Optimized images, brand primitives, social card, and favicon
 .github/workflows/      GitHub Pages deployment
 ```

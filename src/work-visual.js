@@ -64,7 +64,7 @@ const PALETTES = {
     gold: 0xc5b174,
     points: 0xdc3030,
     topology: 0x68736c,
-    field: 0x6f4acc,
+    field: 0x8a9490,
     key: 0xfafbf6,
     rim: 0xffffff,
     ambient: 0xcfd4cd,
@@ -75,7 +75,7 @@ const PALETTES = {
     gold: 0xc5b174,
     points: 0xffffff,
     topology: 0x9ba49e,
-    field: 0x6f4acc,
+    field: 0x8a9490,
     key: 0xffffff,
     rim: 0xffffff,
     ambient: 0x515b55,
@@ -238,7 +238,6 @@ export function initWorkVisual(canvas, stage, {
       color: 0xffffff,
       metalness: 0.66,
       roughness: 0.38,
-      vertexColors: true,
     });
     const instances = new InstancedMesh(instanceGeometry, instanceMaterial, INSTANCE_COUNT);
     instances.instanceMatrix.setUsage(DynamicDrawUsage);

@@ -1,37 +1,4 @@
-const BRAND_ROOT = "/brand/vct22";
-
-const sectionTreatments = new Map([
-  ["top", { pattern: null, glyph: "reticle" }],
-  ["career-highlights", { pattern: null, glyph: [] }],
-  ["about", { pattern: null, glyph: "horizon-sphere" }],
-  ["work", { pattern: null, glyph: [] }],
-  ["experience", { pattern: null, glyph: [] }],
-  ["profile", { pattern: null, glyph: ["segmented-cross"] }],
-  ["closing", { pattern: null, glyph: "inward-chevrons" }],
-]);
-
-function addSectionTreatment(section, id, treatment) {
-  if (!section || section.dataset.brandSection) return;
-  section.classList.add("brand-section");
-  section.dataset.brandSection = id;
-
-  const light = document.createElement("span");
-  if (treatment.pattern) {
-    light.className = `brand-light-field brand-light-${treatment.pattern.replace("light-", "").replace("grain-", "")}`;
-    light.setAttribute("aria-hidden", "true");
-    light.style.setProperty("--brand-light-image", `url(${BRAND_ROOT}/masks/${treatment.pattern}.svg)`);
-  }
-  const glyphNames = Array.isArray(treatment.glyph) ? treatment.glyph : [treatment.glyph];
-  const glyphs = glyphNames.map((name, index) => {
-    const glyph = document.createElement("span");
-    glyph.className = `brand-section-glyph${index ? " brand-section-glyph-secondary" : ""}`;
-    glyph.style.setProperty("--brand-glyph-image", `url(${BRAND_ROOT}/glyphs/${name}.svg)`);
-    glyph.setAttribute("aria-hidden", "true");
-    return glyph;
-  });
-
-  section.prepend(...(treatment.pattern ? [light] : []), ...glyphs);
-}
+const trackedSections = new Set(["top", "career-highlights", "work", "experience", "about", "profile", "closing"]);
 
 export function initBrandSystem(root = document.body, { reducedMotion = false, theme = "light" } = {}) {
   const scope = root?.querySelector ? root : document.body;
@@ -43,8 +10,7 @@ export function initBrandSystem(root = document.body, { reducedMotion = false, t
 
   sections.forEach((section) => {
     const id = section.id || (section.classList.contains("closing") ? "closing" : "section");
-    const treatment = sectionTreatments.get(id);
-    if (treatment) addSectionTreatment(section, id, treatment);
+    if (trackedSections.has(id)) section.dataset.brandSection = id;
   });
 
   const setState = () => {
@@ -54,7 +20,7 @@ export function initBrandSystem(root = document.body, { reducedMotion = false, t
   };
 
   const setActiveSection = (id) => {
-    if (!sectionTreatments.has(id)) return;
+    if (!trackedSections.has(id)) return;
     activeSection = id;
     sections.forEach((section) => {
       section.dataset.brandActive = String(section.dataset.brandSection === id);
@@ -121,8 +87,6 @@ export function initBrandSystem(root = document.body, { reducedMotion = false, t
       }
       sectionLinks.forEach((link) => link.removeEventListener("click", onSectionLinkClick));
       sections.forEach((section) => {
-        section.querySelector(".brand-light-field")?.remove();
-        section.querySelectorAll(".brand-section-glyph").forEach((glyph) => glyph.remove());
         delete section.dataset.brandSection;
         delete section.dataset.brandActive;
       });

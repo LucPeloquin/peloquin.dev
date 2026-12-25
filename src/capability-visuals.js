@@ -48,7 +48,7 @@ const PALETTES = {
     signal: 0xc5b174,
     gold: 0xc5b174,
     red: 0xdc3030,
-    purple: 0x6f4acc,
+    purple: 0x8a9490,
     paper: 0xffffff,
   },
   dark: {
@@ -60,7 +60,7 @@ const PALETTES = {
     signal: 0xc5b174,
     gold: 0xc5b174,
     red: 0xdc3030,
-    purple: 0x6f4acc,
+    purple: 0x8a9490,
     paper: 0xffffff,
   },
 };

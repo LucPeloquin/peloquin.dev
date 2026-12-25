@@ -1,7 +1,7 @@
-import "./style.css";
 import "./brand-system.css";
+import "./style.css";
+import "./visual-fallbacks.css";
 import { initBrandSystem } from "./brand-system.js";
-import { LOGO_ASCII } from "./generated/logo-ascii.js";
 
 const root = document.documentElement;
 const brandSystem = initBrandSystem(document.body, {
@@ -9,57 +9,11 @@ const brandSystem = initBrandSystem(document.body, {
   theme: root.dataset.theme === "dark" ? "dark" : "light",
 });
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const bootScreen = document.querySelector("[data-boot-screen]");
-const bootLogo = bootScreen?.querySelector("[data-boot-logo]");
-const bootCounter = bootScreen?.querySelector("[data-boot-counter]");
-const bootProgress = bootScreen?.querySelector("[data-boot-progress]");
-const bootStatus = bootScreen?.querySelector("[data-boot-status]");
-const bootStartedAt = performance.now();
-let bootFrameId = 0;
-let bootCompletionRequested = false;
-
-if (bootLogo) bootLogo.textContent = LOGO_ASCII;
-
-function setBootProgress(value) {
-  const progress = Math.min(100, Math.max(0, value));
-  if (bootCounter) bootCounter.textContent = String(Math.round(progress)).padStart(3, "0");
-  if (bootProgress) bootProgress.style.transform = `scaleX(${progress / 100})`;
-}
-
-function animateBootProgress(now) {
-  if (!bootScreen?.isConnected) return;
-  const duration = prefersReducedMotion.matches ? 280 : 1500;
-  setBootProgress(Math.min(94, ((now - bootStartedAt) / duration) * 100));
-  bootFrameId = requestAnimationFrame(animateBootProgress);
-}
-
-function completeBoot() {
-  if (bootCompletionRequested || !bootScreen) return;
-  bootCompletionRequested = true;
-  const minimumDuration = prefersReducedMotion.matches ? 240 : 1500;
-  const remaining = Math.max(0, minimumDuration - (performance.now() - bootStartedAt));
-
-  window.setTimeout(() => {
-    if (bootFrameId) cancelAnimationFrame(bootFrameId);
-    setBootProgress(100);
-    if (bootStatus) bootStatus.textContent = "SYSTEM READY";
-    bootScreen.classList.add("is-ready");
-
-    window.setTimeout(() => {
-      window.clearTimeout(window.__jlBootWatchdog);
-      bootScreen.classList.add("is-exiting");
-      root.classList.remove("booting");
-      window.setTimeout(() => bootScreen.remove(), prefersReducedMotion.matches ? 20 : 540);
-    }, prefersReducedMotion.matches ? 20 : 150);
-  }, remaining);
-}
-
-if (bootScreen) bootFrameId = requestAnimationFrame(animateBootProgress);
 
 const projects = [
   {
     visualIndex: 1,
-    kicker: "Computer Vision",
+    kicker: "Computer vision",
     title: "VALORANT Barracks Vision",
     description:
       "A research project that turns VALORANT broadcast footage into structured match data. I started with screen capture, OCR, and template matching, then explored YOLO-based detection for scores, timers, player panels, and the minimap.",
@@ -72,7 +26,7 @@ const projects = [
   },
   {
     visualIndex: 5,
-    kicker: "Marketplace Automation",
+    kicker: "Marketplace automation",
     title: "Gardeau",
     description:
       "A marketplace-monitoring product I’m developing for resale shoppers. It brings US and Japanese listings into saved searches, filters by price and size, removes duplicates, and sends matches to Discord or Telegram.",
@@ -81,7 +35,7 @@ const projects = [
   },
   {
     visualIndex: 6,
-    kicker: "AI Vision",
+    kicker: "AI vision",
     title: "Vagabot",
     description:
       "A persistent local AI companion to Gardeau. It combines local translation and visual matching with saved marketplace watches and Discord alerts, supporting the research and monitoring behind the product.",
@@ -93,7 +47,7 @@ const projects = [
     defaultView: "study",
     studyLabel: "View waveform",
     imageLabel: "View pipeline diagram",
-    kicker: "Senior Design · December 2023",
+    kicker: "Senior design · December 2023",
     title: "Automatic Music Transcription",
     description:
       "My senior capstone project for Fall 2023 to turn audio into musical notation. The team combined MT3 and ScoreTransformer processing with a JUCE interface for handling file types and producing MusicXML and MIDI output.",
@@ -101,7 +55,7 @@ const projects = [
     image: "./images/projects/music-transcription.svg",
     imageAlt: "Illustrative team-project pipeline: audio input passes through MT3 to MIDI, then ScoreTransformer to MusicXML notation, with a JUCE interface for files and output.",
     caption: "Audio → MIDI → notation · illustrative pipeline",
-    tags: ["Python", "Machine Learning", "TensorFlow", "NumPy / Librosa", "C++ / JUCE", "MusicXML / MIDI"],
+    tags: ["Python", "Machine learning", "TensorFlow", "NumPy / Librosa", "C++ / JUCE", "MusicXML / MIDI"],
   },
   {
     visualIndex: 2,
@@ -115,7 +69,7 @@ const projects = [
   },
   {
     visualIndex: 3,
-    kicker: "Web App · 2026",
+    kicker: "Web app · 2026",
     title: "Portfolio OS",
     description:
       "An experimental portfolio inspired by the Nintendo DS, a game console from my childhood. Its dual-screen interface connects a boot sequence, physical-style controls, sound, and touch and keyboard navigation through shared application state.",
@@ -135,7 +89,7 @@ const projects = [
   },
   {
     visualIndex: 0,
-    kicker: "Web App · 2026",
+    kicker: "Web app · 2026",
     title: "VCT Fantasy",
     description:
       "A fantasy platform for VALORANT fans to build a five-player roster, follow player projections, and compete on leaderboards. Features include an account system, roster rules, public team pages, and scheduled stats sync.",
@@ -151,7 +105,7 @@ const projects = [
 function formatClock(zone) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: zone,
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
     hour12: true,
   }).formatToParts(new Date());
@@ -175,28 +129,6 @@ document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = new Date().getFullYear();
 });
 
-const scrollProgress = document.querySelector("[data-scroll-progress]");
-let scrollProgressFrame = 0;
-
-function updateScrollProgress() {
-  scrollProgressFrame = 0;
-  if (!scrollProgress) return;
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = maxScroll === 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  scrollProgress.style.setProperty("--scroll-progress", String(progress));
-  scrollProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-}
-
-function requestScrollProgressUpdate() {
-  if (scrollProgressFrame) return;
-  scrollProgressFrame = window.requestAnimationFrame(updateScrollProgress);
-}
-
-window.addEventListener("scroll", requestScrollProgressUpdate, { passive: true });
-window.addEventListener("resize", requestScrollProgressUpdate, { passive: true });
-window.addEventListener("load", requestScrollProgressUpdate, { once: true });
-updateScrollProgress();
-
 function currentTheme() {
   return root.dataset.theme === "dark" ? "dark" : "light";
 }
@@ -208,7 +140,7 @@ function syncThemeControls() {
   });
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
-    currentTheme() === "dark" ? "#131313" : "#ffffff",
+    currentTheme() === "dark" ? "#131313" : "#f6f6f3",
   );
 }
 
@@ -339,23 +271,6 @@ document.querySelector("[data-copy-email]")?.addEventListener("click", async () 
   }
 });
 
-const revealNodes = document.querySelectorAll("[data-reveal]");
-if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealNodes.forEach((node) => node.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -8%", threshold: 0.08 },
-  );
-  revealNodes.forEach((node) => revealObserver.observe(node));
-}
-
 const aboutSection = document.querySelector("#about");
 const capabilityList = document.querySelector("[data-capability-list]");
 const capabilityCanvas = document.querySelector("[data-capability-canvas]");
@@ -441,7 +356,7 @@ function renderProject(index, { focus = false } = {}) {
   projectDescription.textContent = project.description;
   projectFocus.textContent = project.focus;
   projectInquiry.hidden = Boolean(project.href);
-  projectInquiry.firstChild.textContent = `Ask about ${project.title} `;
+  projectInquiry.textContent = `Ask about ${project.title}`;
   if (project.image) {
     projectImage.src = project.image;
     projectImage.alt = project.imageAlt;
@@ -462,7 +377,7 @@ function renderProject(index, { focus = false } = {}) {
   projectLink.hidden = !project.href;
   if (project.href) projectLink.href = project.href;
   else projectLink.removeAttribute("href");
-  projectCurrent.textContent = String(activeProject + 1).padStart(2, "0");
+  projectCurrent.textContent = String(activeProject + 1);
 
   projectTabs.forEach((tab, tabIndex) => {
     const selected = tabIndex === activeProject;
@@ -609,9 +524,8 @@ if (profilePhotoTrack && profilePhotos.length > 1) {
 
 const artifactCanvas = document.querySelector("#artifact-canvas");
 const artifactStage = document.querySelector("[data-artifact-stage]");
-let artifactReady = Promise.resolve();
 if (artifactCanvas && artifactStage) {
-  artifactReady = import("./artifact.js")
+  import("./artifact.js")
     .then(async ({ initArtifact }) => {
       await initArtifact(artifactCanvas, artifactStage, { reducedMotion: prefersReducedMotion.matches });
     })
@@ -620,14 +534,5 @@ if (artifactCanvas && artifactStage) {
       artifactStage.dataset.artifactState = "failed";
       artifactStage.classList.remove("artifact-loading", "artifact-ready");
       artifactStage.classList.add("artifact-failed");
-      const status = document.querySelector("[data-artifact-status]");
-      if (status) status.textContent = "STATIC SVG";
     });
 }
-
-const pageLoaded =
-  document.readyState === "complete"
-    ? Promise.resolve()
-    : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-
-Promise.allSettled([pageLoaded, artifactReady]).then(completeBoot);
