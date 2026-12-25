@@ -2,6 +2,7 @@ import "./brand-system.css";
 import "./style.css";
 import "./visual-fallbacks.css";
 import { initBrandSystem } from "./brand-system.js";
+import { LOGO_ASCII } from "./generated/logo-ascii.js";
 
 const root = document.documentElement;
 const brandSystem = initBrandSystem(document.body, {
@@ -9,6 +10,41 @@ const brandSystem = initBrandSystem(document.body, {
   theme: root.dataset.theme === "dark" ? "dark" : "light",
 });
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Loading screen: prints the emblem while the page and the 3D plaque get ready. */
+const bootScreen = document.querySelector("[data-boot-screen]");
+const bootMinimum = prefersReducedMotion.matches ? 240 : 1500;
+const bootStartedAt = performance.now();
+let bootFrame = 0;
+
+function setBootProgress(percent) {
+  bootScreen.querySelector("[data-boot-counter]").textContent = String(Math.round(percent));
+  bootScreen.querySelector("[data-boot-progress]").style.transform = `scaleX(${percent / 100})`;
+}
+
+function animateBoot(now) {
+  setBootProgress(Math.min(94, Math.max(0, ((now - bootStartedAt) / bootMinimum) * 100)));
+  bootFrame = requestAnimationFrame(animateBoot);
+}
+
+function completeBoot() {
+  if (!bootScreen) return;
+  window.setTimeout(() => {
+    cancelAnimationFrame(bootFrame);
+    setBootProgress(100);
+    window.setTimeout(() => {
+      window.clearTimeout(window.__jlBootWatchdog);
+      root.classList.remove("booting");
+      bootScreen.classList.add("is-exiting");
+      window.setTimeout(() => bootScreen.remove(), prefersReducedMotion.matches ? 20 : 540);
+    }, prefersReducedMotion.matches ? 20 : 150);
+  }, Math.max(0, bootMinimum - (performance.now() - bootStartedAt)));
+}
+
+if (bootScreen) {
+  bootScreen.querySelector("[data-boot-logo]").textContent = LOGO_ASCII;
+  bootFrame = requestAnimationFrame(animateBoot);
+}
 
 const projects = [
   {
@@ -136,7 +172,9 @@ function currentTheme() {
 function syncThemeControls() {
   const nextTheme = currentTheme() === "dark" ? "light" : "dark";
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-    button.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    // The menu's button has visible text; only the icon needs a spoken name.
+    if (button.classList.contains("icon-button")) button.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    else button.textContent = `Switch to ${nextTheme} theme`;
   });
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
@@ -199,7 +237,15 @@ document.querySelector("[data-menu-close]")?.addEventListener("click", () => {
 });
 
 document.querySelectorAll("[data-menu-link]").forEach((control) => {
-  control.addEventListener("click", () => closeDialog(menuDialog));
+  control.addEventListener("click", () => {
+    // Continue from the chosen section instead of returning to the header.
+    const heading = control.hash && document.querySelector(`${control.hash} h2`);
+    if (heading) {
+      heading.tabIndex = -1;
+      dialogReturnFocus.set(menuDialog, heading);
+    }
+    closeDialog(menuDialog);
+  });
 });
 
 document.querySelectorAll("[data-contact-open]").forEach((button) => {
@@ -222,7 +268,7 @@ function restoreDialogFocus(dialog) {
   const returnFocus = dialogReturnFocus.get(dialog);
   dialogReturnFocus.delete(dialog);
   if (returnFocus?.isConnected && typeof returnFocus.focus === "function") {
-    window.requestAnimationFrame(() => returnFocus.focus());
+    window.requestAnimationFrame(() => returnFocus.focus({ preventScroll: returnFocus.tabIndex < 0 }));
   }
 }
 
@@ -247,14 +293,15 @@ let toastTimeout;
 
 function showToast(message) {
   if (!toast) return;
-  toast.textContent = message;
+  toast.textContent = "";
+  window.requestAnimationFrame(() => { toast.textContent = message; });
   toast.classList.add("is-visible");
   window.clearTimeout(toastTimeout);
   toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
 }
 
 document.querySelector("[data-copy-email]")?.addEventListener("click", async () => {
-  const email = "lucpeloquin77@gmail.com";
+  const email = "luc@peloquin.dev";
   try {
     await navigator.clipboard.writeText(email);
     showToast("Email copied");
@@ -263,11 +310,14 @@ document.querySelector("[data-copy-email]")?.addEventListener("click", async () 
     textArea.value = email;
     textArea.style.position = "fixed";
     textArea.style.opacity = "0";
-    document.body.append(textArea);
+    // The dialog is modal, so the field has to sit inside it to take the selection.
+    contactDialog.append(textArea);
+    textArea.focus();
     textArea.select();
-    document.execCommand("copy");
+    const copied = document.execCommand("copy");
     textArea.remove();
-    showToast("Email copied");
+    document.querySelector("[data-copy-email]").focus();
+    showToast(copied ? "Email copied" : "Couldn’t copy. Select the address instead.");
   }
 });
 
@@ -420,12 +470,21 @@ if (projectImage && projectViewToggle) {
   setProjectView(false);
 }
 
+const stackedTabs = window.matchMedia("(min-width: 1101px)");
+const syncTabOrientation = () => {
+  document.querySelector(".work-index")?.setAttribute("aria-orientation", stackedTabs.matches ? "vertical" : "horizontal");
+};
+stackedTabs.addEventListener("change", syncTabOrientation);
+syncTabOrientation();
+
 projectTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => renderProject(index));
   tab.addEventListener("keydown", (event) => {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    const next = event.key === "ArrowRight" || (stackedTabs.matches && event.key === "ArrowDown");
+    const previous = event.key === "ArrowLeft" || (stackedTabs.matches && event.key === "ArrowUp");
+    if (!next && !previous && !["Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? projectTabs.length - 1 : activeProject + (event.key === "ArrowRight" ? 1 : -1);
+    const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? projectTabs.length - 1 : activeProject + (next ? 1 : -1);
     renderProject(nextIndex, { focus: true });
   });
 });
@@ -524,8 +583,9 @@ if (profilePhotoTrack && profilePhotos.length > 1) {
 
 const artifactCanvas = document.querySelector("#artifact-canvas");
 const artifactStage = document.querySelector("[data-artifact-stage]");
+let artifactReady = Promise.resolve();
 if (artifactCanvas && artifactStage) {
-  import("./artifact.js")
+  artifactReady = import("./artifact.js")
     .then(async ({ initArtifact }) => {
       await initArtifact(artifactCanvas, artifactStage, { reducedMotion: prefersReducedMotion.matches });
     })
@@ -536,3 +596,9 @@ if (artifactCanvas && artifactStage) {
       artifactStage.classList.add("artifact-failed");
     });
 }
+
+const pageLoaded =
+  document.readyState === "complete"
+    ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+Promise.allSettled([pageLoaded, artifactReady]).then(completeBoot);

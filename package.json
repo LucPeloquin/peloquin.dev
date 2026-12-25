@@ -1,6 +1,6 @@
 {
   "name": "jean-luc-peloquin-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,8 +16,6 @@
     "check": "npm run check:brand-system && npm run check:logo-model && npm run check:work-visuals && npm run check:capability-visuals && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.2.6",
-    "@fontsource/ibm-plex-mono": "^5.2.6",
     "three": "^0.180.0"
   },
   "devDependencies": {

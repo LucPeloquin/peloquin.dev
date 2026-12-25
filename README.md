@@ -7,7 +7,7 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 - Machined-metal Three.js plaque generated from the exact supplied alpha mask, with real recessed engraving, restrained tilt, scroll response, mobile quality controls, offscreen pausing, and an exact SVG fallback
 - One lazy-loaded Three.js capability renderer that scissor-renders four original automation, vision, data, and interface scenes through a shared WebGL context
 - One lazy-loaded Three.js Selected Work canvas with eight deterministic project scenes, smooth transitions between all eight scenes, orbit/zoom controls, adaptive themes, reduced-motion rendering, and CSS fallbacks
-- Live 20-week public GitHub push-activity view with an accessible, network-safe fallback
+- A short loading screen that prints the emblem in ASCII while the page and plaque get ready
 - Responsive light/dark layout themed after the VALORANT Champions Tour broadcast language, with original type and artwork
 - Accessible mobile navigation and contact dialogs with native focus trapping and Escape handling
 - Eight projects, including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
@@ -15,8 +15,8 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 - Personal background, grouped technical toolbox, and always-visible academic recognition
 - On-site résumé viewer at `/resume.html`, with the original PDF hosted at `/documents/jean-luc-peloquin-resume.pdf` and a rendered mobile preview
 - Work-first navigation, concise project build notes, a fictional VCT Fantasy roster preview and a VALORANT Barracks Vision research image, optional 3D studies, and a manual two-photo About Me gallery
-- Self-hosted open-source fonts, optimized WebP portraits, and deterministic ASCII/SVG/GLB logo assets
-- Self-hosted VCT22-inspired display/semimono typography, eight utility glyphs, and five text-free light/grain masks tracked by a deterministic local manifest
+- Optimized WebP portraits and deterministic ASCII/SVG/GLB logo assets
+- Self-hosted Satoshi and FK Grotesk SemiMono, tracked by a deterministic local manifest, with an original display face
 - Standalone privacy and 404 pages
 - GitHub Pages deployment workflow
 
@@ -92,4 +92,4 @@ The Pages workflow builds the Vite project on pushes to `main` and deploys `dist
 
 ## Provenance
 
-See [ASSET_PROVENANCE.md](./ASSET_PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). The site recreates its editorial and halftone system in code and does not redistribute Aspen Search artwork, fonts, photography, or brand assets. The 3D plaque is generated from the supplied mark; it does not include a third-party model, texture, audio, or game file. The Selected Work renderer adapts three MIT-licensed ThreeUI Community techniques without installing or redistributing ThreeUI media or remote assets.
+See [ASSET_PROVENANCE.md](./ASSET_PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). The layout and theme are original code; the theme's references are listed in ASSET_PROVENANCE.md. The site does not redistribute Aspen Search artwork, fonts, photography, or brand assets. The 3D plaque is generated from the supplied mark; it does not include a third-party model, texture, audio, or game file. The Selected Work renderer adapts three MIT-licensed ThreeUI Community techniques without installing or redistributing ThreeUI media or remote assets.

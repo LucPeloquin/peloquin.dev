@@ -313,8 +313,11 @@ export function initWorkVisual(canvas, stage, {
     function setCanvasLabel(state) {
       canvas.setAttribute(
         "aria-label",
-        `Interactive 3D visualization: ${state.label}. Drag to orbit, pinch or scroll to zoom, or press R to reset the camera.`,
+        reducedMotion
+          ? `3D visualization: ${state.label}.`
+          : `Interactive 3D visualization: ${state.label}. Drag or use the arrow keys to orbit, pinch or scroll to zoom, or press R to reset the camera.`,
       );
+      if (reducedMotion) canvas.tabIndex = -1;
     }
 
     function canAnimate() {

@@ -55,10 +55,7 @@ export function initBrandSystem(root = document.body, { reducedMotion = false, t
   const readActiveSection = () => {
     activeSectionFrame = 0;
     const marker = Math.min(window.innerHeight * 0.34, 240);
-    const visible = sections.find((section) => {
-      const rect = section.getBoundingClientRect();
-      return rect.top <= marker && rect.bottom > marker;
-    });
+    const visible = sections.findLast((section) => section.getBoundingClientRect().top <= marker);
     const visibleId = visible?.dataset?.brandSection || visible?.id;
     if (visibleId && visibleId !== activeSection) setActiveSection(visibleId);
   };
