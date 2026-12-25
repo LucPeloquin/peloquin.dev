@@ -69,79 +69,72 @@ function buildTopologyEdges() {
 
 export const TOPOLOGY_EDGES = buildTopologyEdges();
 
-function createFantasyState() {
+// Three source systems feed a hotel tower, which feeds three dashboards.
+// Every lane runs the whole way through, so the morph buffers stay continuous.
+function hotelLanePoint(t, lane, laneCount) {
+  const bay = (lane % 3) - 1;
+  const floor = -1.25 + (Math.floor(lane / 3) / Math.max(1, Math.ceil(laneCount / 3) - 1)) * 3.1;
+  const offset = (Math.floor(lane / 3) - laneCount / 6) * 0.07;
+  const side = Math.abs(t * 2 - 1);
+  const ease = side * side * (3 - 2 * side);
+  return [
+    (t * 2 - 1) * 3.2,
+    floor + (-1.2 - floor) * ease,
+    (bay * 1.65 + offset) * ease + bay * 0.3 * (1 - ease),
+  ];
+}
+
+function createSaharaState() {
   const topology = new Float32Array(POINT_COUNT * 3);
+  const pointsPerLane = 40;
+  const pointLanes = POINT_COUNT / pointsPerLane;
   for (let index = 0; index < POINT_COUNT; index += 1) {
-    const role = Math.floor(index / 48);
-    const layer = index % 48;
-    const roleAngle = -Math.PI / 2 + (role / 5) * TAU;
-    const towerRadius = 2.75;
-    const localAngle = layer * 2.399963 + role;
-    const spread = 0.18 + (layer % 7) * 0.018;
-    const rise = 0.26 + (layer / 47) * 2.8;
-    setVector(
-      topology,
-      index,
-      Math.cos(roleAngle) * towerRadius + Math.cos(localAngle) * spread,
-      rise + seededNoise(index, 11) * 0.055,
-      Math.sin(roleAngle) * towerRadius + Math.sin(localAngle) * spread,
-    );
+    const lane = Math.floor(index / pointsPerLane);
+    const step = index % pointsPerLane;
+    // Alternate direction so the edge joining two lanes stays short.
+    const t = (lane % 2 ? pointsPerLane - 1 - step : step) / (pointsPerLane - 1);
+    const [x, y, z] = hotelLanePoint(t, lane, pointLanes);
+    setVector(topology, index, x, y + seededNoise(index, 11) * 0.05, z + seededNoise(index, 13) * 0.05);
   }
 
   const field = new Float32Array(FIELD_POINT_COUNT * 3);
   for (let row = 0; row < FIELD_ROWS; row += 1) {
-    const role = row % 5;
-    const lane = Math.floor(row / 5);
-    const angle = -Math.PI / 2 + (role / 5) * TAU;
     for (let column = 0; column < FIELD_COLUMNS; column += 1) {
-      const t = column / (FIELD_COLUMNS - 1);
-      const radius = 0.35 + t * (2.2 + lane * 0.12);
-      const bend = Math.sin(t * Math.PI) * (lane - 1.5) * 0.09;
-      setVector(
-        field,
-        row * FIELD_COLUMNS + column,
-        Math.cos(angle + bend) * radius,
-        0.08 + lane * 0.035 + Math.sin(t * Math.PI * 4 + row) * 0.025,
-        Math.sin(angle + bend) * radius,
-      );
+      setVector(field, row * FIELD_COLUMNS + column, ...hotelLanePoint(column / (FIELD_COLUMNS - 1), row, FIELD_ROWS));
     }
   }
 
   const instances = createInstanceLayer();
-  setInstance(instances, 0, { position: [0, 0.48, 0], scale: [1.15, 0.96, 1.15], tone: 2 });
-  setInstance(instances, 1, { position: [0, -0.12, 0], scale: [6.7, 0.22, 6.7], tone: 0 });
-  for (let role = 0; role < 5; role += 1) {
-    const angle = -Math.PI / 2 + (role / 5) * TAU;
-    const x = Math.cos(angle) * 2.75;
-    const z = Math.sin(angle) * 2.75;
-    setInstance(instances, 2 + role, {
-      position: [x, 1.02, z],
-      rotation: [0, -angle, 0],
-      scale: [0.72, 2.15, 0.72],
-      tone: role === 0 ? 1 : 0,
-    });
-    setInstance(instances, 7 + role, {
-      position: [x * 0.52, 0.08, z * 0.52],
-      rotation: [0, -angle, 0],
-      scale: [0.14, 0.08, 2.0],
-      tone: 1,
+  let next = 0;
+  setInstance(instances, next++, { position: [0, -2.05, 0], scale: [8.2, 0.18, 5.4], tone: 0 });
+  // The tower: nine floors under a gold crown.
+  for (let floor = 0; floor < 9; floor += 1) {
+    setInstance(instances, next++, {
+      position: [0, -1.68 + floor * 0.47, 0],
+      scale: [1.5, 0.34, 2.1],
+      tone: floor % 4 === 3 ? 1 : 0,
     });
   }
-  for (let index = 12; index < INSTANCE_COUNT; index += 1) {
-    const slot = index - 12;
-    const angle = (slot / (INSTANCE_COUNT - 12)) * TAU;
-    setInstance(instances, index, {
-      position: [Math.cos(angle) * 3.42, 0.12, Math.sin(angle) * 3.42],
-      rotation: [0, -angle, 0],
-      scale: [0.16, 0.22 + (slot % 3) * 0.1, 0.56],
-      tone: slot % 5 === 0 ? 2 : 0,
-    });
+  setInstance(instances, next++, { position: [0, 2.56, 0], scale: [1.1, 0.24, 1.6], tone: 2 });
+  for (let bay = -1; bay <= 1; bay += 1) {
+    setInstance(instances, next++, { position: [-3.2, -1.45, bay * 1.65], scale: [1.0, 1.0, 1.0], tone: 0 });
+    setInstance(instances, next++, { position: [-3.2, -0.86, bay * 1.65], scale: [1.0, 0.12, 1.0], tone: 2 });
+    setInstance(instances, next++, { position: [3.2, -1.1, bay * 1.65], scale: [0.14, 1.6, 1.3], tone: 0 });
+    for (let bar = 0; bar < 3; bar += 1) {
+      const height = 0.4 + ((bar * 2 + bay + 4) % 3) * 0.32;
+      setInstance(instances, next++, {
+        position: [3.31, -1.72 + height / 2, bay * 1.65 + (bar - 1) * 0.36],
+        scale: [0.1, height, 0.22],
+        tone: bar === 1 ? 2 : 1,
+      });
+    }
   }
+  setInstance(instances, next, { position: [0, 2.95, 0], scale: [0.1, 0.6, 0.1], tone: 2 });
 
   return {
-    id: "vct-fantasy",
-    label: "VCT Fantasy tactical roster network",
-    camera: { position: [8.6, 6.8, 9.6], target: [0, 0.55, 0], fov: 34 },
+    id: "sahara-systems",
+    label: "SAHARA Las Vegas hotel tower linking POS, PMS, and CRM systems to dashboards",
+    camera: { position: [8.0, 4.7, 12.2], target: [0, -0.1, 0], fov: 34 },
     topology,
     field,
     instances,
@@ -532,7 +525,7 @@ function createMusicState() {
 
 export function buildWorkVisualStates() {
   return [
-    createFantasyState(),
+    createSaharaState(),
     createVisionState(),
     createFashionState(),
     createPortfolioState(),

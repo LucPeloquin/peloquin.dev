@@ -5,16 +5,16 @@ A responsive personal portfolio for Jean-Luc Peloquin, built as a precise editor
 ## Highlights
 
 - Machined-metal Three.js plaque generated from the exact supplied alpha mask, with real recessed engraving, restrained tilt, scroll response, mobile quality controls, offscreen pausing, and an exact SVG fallback
-- One lazy-loaded Three.js capability renderer that scissor-renders four original automation, vision, data, and interface scenes through a shared WebGL context
+- One lazy-loaded Three.js capability renderer that draws four original automation, vision, data, and interface scenes through a shared WebGL context into a canvas inside each panel, so they scroll with the page
 - One lazy-loaded Three.js Selected Work canvas with eight deterministic project scenes, smooth transitions between all eight scenes, orbit/zoom controls, adaptive themes, reduced-motion rendering, and CSS fallbacks
 - A short loading screen that prints the emblem in ASCII while the page and plaque get ready
 - Responsive light/dark layout themed after the VALORANT Champions Tour broadcast language, with original type and artwork
 - Accessible mobile navigation and contact dialogs with native focus trapping and Escape handling
-- Eight projects, including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
+- Eight projects, led by professional work at SAHARA Las Vegas and including a team music-transcription entry with an original illustrative audio/MIDI/notation diagram and a morphing illustrative waveform
 - Employer-attributed career highlights and a dedicated Experience section with corrected chronology, visible outcomes, and native detail expanders
 - Personal background, grouped technical toolbox, and always-visible academic recognition
-- On-site résumé viewer at `/resume.html`, with the original PDF hosted at `/documents/jean-luc-peloquin-resume.pdf` and a rendered mobile preview
-- Work-first navigation, concise project build notes, a fictional VCT Fantasy roster preview and a VALORANT Barracks Vision research image, optional 3D studies, and a manual two-photo About Me gallery
+- Résumé that opens in place from the Experience section (`/#resume`), and on its own at `/resume.html`. Both show an SVG rendered from `public/documents/jean-luc-peloquin-resume.pdf`; after replacing the PDF, run `npm run assets:resume` (needs Poppler)
+- Work-first navigation, concise project build notes, a VALORANT Barracks Vision research image, optional 3D studies, and a manual two-photo About Me gallery
 - Optimized WebP portraits and deterministic ASCII/SVG/GLB logo assets
 - Self-hosted Satoshi and FK Grotesk SemiMono, tracked by a deterministic local manifest, with an original display face
 - Standalone privacy and 404 pages

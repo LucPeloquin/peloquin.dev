@@ -48,6 +48,16 @@ if (bootScreen) {
 
 const projects = [
   {
+    visualIndex: 0,
+    kicker: "Enterprise systems · 2026 – Present",
+    title: "SAHARA Las Vegas",
+    description:
+      "As an automation and integration analyst, I build software for hotel and casino operations: full-stack applications that replace enterprise software, pipelines that keep POS, PMS, and CRM data in sync, and Azure AI agents that answer plain-language questions across finance, IT, and live hotel systems.",
+    focus: "Fitting each tool to the way the business already works, with monitoring that shows IT a failure before it reaches anyone else.",
+    inquiry: "Ask about this work",
+    tags: ["Full-stack applications", "System integration", "Azure AI", "Observability"],
+  },
+  {
     visualIndex: 1,
     kicker: "Computer vision",
     title: "VALORANT Barracks Vision",
@@ -123,44 +133,8 @@ const projects = [
     tags: ["JavaScript", "Chrome APIs", "Manifest V3", "Privacy"],
     href: "https://github.com/LucPeloquin/InstaDL",
   },
-  {
-    visualIndex: 0,
-    kicker: "Web app · 2026",
-    title: "VCT Fantasy",
-    description:
-      "A fantasy platform for VALORANT fans to build a five-player roster, follow player projections, and compete on leaderboards. Features include an account system, roster rules, public team pages, and scheduled stats sync.",
-    focus: "Creating a VALORANT fantasy experience for fans, inspired by traditional American fantasy sports.",
-    image: "./images/projects/vct-fantasy-roster.svg",
-    imageAlt: "VCT Fantasy roster preview showing five fictional players with silhouette portraits, roles, prices, and projected points.",
-    caption: "Fantasy roster preview · fictional player data",
-    tags: ["PHP", "SQL", "Data sync", "Product systems"],
-    href: "https://github.com/LucPeloquin/VALORANTfantasy",
-  },
 ];
 
-function formatClock(zone) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: zone,
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  }).formatToParts(new Date());
-  const get = (type) => parts.find((part) => part.type === type)?.value ?? "";
-  return `${get("hour")}:${get("minute")} ${get("dayPeriod")}`;
-}
-
-function updateClocks() {
-  document.querySelectorAll("[data-clock]").forEach((clock) => {
-    const time = formatClock(clock.dataset.zone);
-    clock.querySelectorAll("[data-clock-time]").forEach((node) => {
-      node.textContent = time;
-    });
-    clock.dateTime = new Date().toISOString();
-  });
-}
-
-updateClocks();
-window.setInterval(updateClocks, 15_000);
 document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = new Date().getFullYear();
 });
@@ -323,31 +297,29 @@ document.querySelector("[data-copy-email]")?.addEventListener("click", async () 
 
 const aboutSection = document.querySelector("#about");
 const capabilityList = document.querySelector("[data-capability-list]");
-const capabilityCanvas = document.querySelector("[data-capability-canvas]");
 const capabilityStages = [...document.querySelectorAll("[data-capability-stage]")];
 let capabilityVisualController;
 let capabilityVisualLoading = false;
 
 async function loadCapabilityVisuals() {
-  if (!capabilityList || !capabilityCanvas || capabilityVisualController || capabilityVisualLoading) return;
+  if (!capabilityList || capabilityVisualController || capabilityVisualLoading) return;
   capabilityVisualLoading = true;
   capabilityList.dataset.capabilityRenderState = "loading";
   try {
     const { initCapabilityVisuals } = await import("./capability-visuals.js");
-    capabilityVisualController = initCapabilityVisuals(capabilityCanvas, capabilityStages, {
+    capabilityVisualController = initCapabilityVisuals(capabilityList, capabilityStages, {
       reducedMotion: prefersReducedMotion.matches,
       theme: currentTheme(),
     });
   } catch (error) {
     console.error("Capability 3D visuals failed to initialize", error);
     capabilityList.dataset.capabilityRenderState = "fallback";
-    capabilityList.dataset.capabilityVisible = "false";
   } finally {
     capabilityVisualLoading = false;
   }
 }
 
-if (aboutSection && capabilityCanvas && "IntersectionObserver" in window) {
+if (aboutSection && capabilityList && "IntersectionObserver" in window) {
   const capabilityLoadObserver = new IntersectionObserver(
     ([entry], observer) => {
       if (!entry.isIntersecting) return;
@@ -357,8 +329,60 @@ if (aboutSection && capabilityCanvas && "IntersectionObserver" in window) {
     { rootMargin: "700px 0px", threshold: 0 },
   );
   capabilityLoadObserver.observe(aboutSection);
-} else if (capabilityCanvas) {
+} else if (capabilityList) {
   loadCapabilityVisuals();
+}
+
+// The résumé opens in place, from the Experience button or any link to #resume.
+const resumePanel = document.querySelector("[data-resume-panel]");
+const resumeToggle = document.querySelector("[data-resume-toggle]");
+
+function setResumeOpen(open) {
+  resumePanel.hidden = !open;
+  resumeToggle.setAttribute("aria-expanded", String(open));
+  resumeToggle.textContent = open ? "Close résumé" : "View résumé";
+  if (!open && window.location.hash === "#resume") {
+    window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
+  }
+}
+
+// The privacy page loads this script too, without a résumé panel.
+if (resumePanel) {
+  let linkedFrom = null;
+  resumeToggle.addEventListener("click", () => {
+    linkedFrom = null;
+    setResumeOpen(resumePanel.hidden);
+  });
+  document.querySelector("[data-resume-close]").addEventListener("click", () => {
+    setResumeOpen(false);
+    // The button being pressed has just gone, so return to the one that opened it.
+    resumeToggle.focus({ preventScroll: true });
+    resumeToggle.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  document.querySelectorAll('a[href="#resume"]').forEach((link) => {
+    // Opened before the browser follows the link, so there is something to scroll to.
+    link.addEventListener("click", () => {
+      if (!resumePanel.hidden) return;
+      linkedFrom = window.scrollY;
+      setResumeOpen(true);
+    });
+  });
+  const openLinkedResume = () => {
+    if (window.location.hash !== "#resume") {
+      // Going back from a résumé link: close it so the old scroll position fits the page again.
+      if (linkedFrom !== null && !resumePanel.hidden) {
+        const top = linkedFrom;
+        setResumeOpen(false);
+        window.scrollTo({ top, behavior: "instant" });
+      }
+      return;
+    }
+    if (!resumePanel.hidden) return;
+    setResumeOpen(true);
+    resumePanel.scrollIntoView({ behavior: "instant" });
+  };
+  window.addEventListener("hashchange", openLinkedResume);
+  openLinkedResume();
 }
 
 const projectTabs = [...document.querySelectorAll("[data-project-tab]")];
@@ -406,7 +430,7 @@ function renderProject(index, { focus = false } = {}) {
   projectDescription.textContent = project.description;
   projectFocus.textContent = project.focus;
   projectInquiry.hidden = Boolean(project.href);
-  projectInquiry.textContent = `Ask about ${project.title}`;
+  projectInquiry.textContent = project.inquiry ?? `Ask about ${project.title}`;
   if (project.image) {
     projectImage.src = project.image;
     projectImage.alt = project.imageAlt;
@@ -461,14 +485,6 @@ function renderProject(index, { focus = false } = {}) {
 projectViewToggle?.addEventListener("click", () => {
   setProjectView(workVisualStage.dataset.projectView !== "study");
 });
-
-// Populate the initial image without changing scroll position or the active section.
-if (projectImage && projectViewToggle) {
-  projectImage.src = projects[0].image;
-  projectImage.alt = projects[0].imageAlt;
-  projectCaption.textContent = projects[0].caption;
-  setProjectView(false);
-}
 
 const stackedTabs = window.matchMedia("(min-width: 1101px)");
 const syncTabOrientation = () => {

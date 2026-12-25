@@ -577,15 +577,22 @@ function buildInterfaceScene(kit, registry) {
   return view;
 }
 
-export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, theme = "light" } = {}) {
-  const stageList = [...stages];
-  const root = canvas.closest("[data-capability-list]");
-  if (!root || stageList.length !== CAPABILITY_COUNT) {
+/*
+ * One WebGL renderer draws every scene off-page, and each frame is copied into a
+ * canvas that sits inside its own panel. The browser scrolls those canvases with
+ * the rest of the page; the script never has to position anything.
+ */
+export function initCapabilityVisuals(root, stages, { reducedMotion = false, theme = "light" } = {}) {
+  if (!root || stages.length !== CAPABILITY_COUNT) {
     throw new Error(`Capability renderer expected ${CAPABILITY_COUNT} stages.`);
   }
 
+  const panels = stages.map((stage) => {
+    const canvas = stage.querySelector("[data-capability-canvas]");
+    return { stage, canvas, context: canvas.getContext("2d"), near: false };
+  });
+
   root.dataset.capabilityRenderState = "loading";
-  root.dataset.capabilityVisible = "false";
   const registry = { geometries: new Set(), lights: new Set(), materials: new Set(), textures: new Set() };
   const palette = createPalette(theme);
   const paletteFrom = createPalette(theme);
@@ -600,7 +607,6 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
     renderer = new WebGLRenderer({
       alpha: true,
       antialias: true,
-      canvas,
       powerPreference: "high-performance",
       premultipliedAlpha: true,
     });
@@ -608,7 +614,6 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = theme === "dark" ? 1.08 : 0.98;
     renderer.setClearColor(0x000000, 0);
-    renderer.autoClear = false;
 
     pmremGenerator = new PMREMGenerator(renderer);
     roomEnvironment = new RoomEnvironment();
@@ -626,24 +631,15 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
     });
 
     let frameId = 0;
-    let resizeFrameId = 0;
+    let singleFrameId = 0;
     let disposed = false;
     let contextAvailable = true;
-    let listVisible = false;
     let workRendererActive = false;
     let activityState;
     let themeTransitionStart = -Infinity;
-    let lastFrameTime = 0;
-
-    function hasVisibleStage() {
-      return stageList.some((stage) => {
-        const rect = stage.getBoundingClientRect();
-        return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
-      });
-    }
 
     function canAnimate() {
-      return !reducedMotion && contextAvailable && !disposed && listVisible && !document.hidden && !workRendererActive && hasVisibleStage();
+      return !reducedMotion && contextAvailable && !disposed && !document.hidden && !workRendererActive && panels.some((panel) => panel.near);
     }
 
     function notifyActivity() {
@@ -654,8 +650,6 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
     }
 
     function syncState() {
-      const visible = listVisible && hasVisibleStage();
-      root.dataset.capabilityVisible = String(visible);
       if (!contextAvailable) root.dataset.capabilityRenderState = "fallback";
       else if (reducedMotion) root.dataset.capabilityRenderState = "static";
       else if (canAnimate()) root.dataset.capabilityRenderState = "active";
@@ -663,10 +657,21 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
       notifyActivity();
     }
 
-    function resizeRenderer() {
+    // Resizing a canvas clears it, so this only runs right before every panel is redrawn.
+    function resizePanels() {
       const mobile = window.innerWidth < 768 || navigator.maxTouchPoints > 0;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.2 : 1.4));
-      renderer.setSize(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), false);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.2 : 1.4);
+      panels.forEach(({ stage, canvas }, index) => {
+        const width = Math.max(1, Math.round(stage.clientWidth * pixelRatio));
+        const height = Math.max(1, Math.round(stage.clientHeight * pixelRatio));
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+        scenes[index].camera.aspect = width / height;
+        scenes[index].camera.updateProjectionMatrix();
+      });
+      const width = Math.max(...panels.map(({ canvas }) => canvas.width));
+      const height = Math.max(...panels.map(({ canvas }) => canvas.height));
+      if (renderer.domElement.width !== width || renderer.domElement.height !== height) renderer.setSize(width, height, false);
     }
 
     function applyPalette(now) {
@@ -686,126 +691,111 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
       });
     }
 
-    function renderFrame(now, scheduleNext = true) {
+    function drawPanel({ canvas, context }, view) {
+      const { width, height } = canvas;
+      renderer.setViewport(0, 0, width, height);
+      renderer.render(view.scene, view.camera);
+      // WebGL measures from the bottom edge, 2D canvases from the top.
+      context.clearRect(0, 0, width, height);
+      context.drawImage(renderer.domElement, 0, renderer.domElement.height - height, width, height, 0, 0, width, height);
+    }
+
+    function renderFrame(now, everyPanel) {
       if (disposed || !contextAvailable) return;
-      frameId = 0;
-      lastFrameTime = now;
       applyPalette(now);
-      scenes.forEach((view) => view.update?.(reducedMotion ? 0 : now));
-
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
-      renderer.clear(true, true, true);
-      renderer.setScissorTest(true);
-
-      stageList.forEach((stage, index) => {
-        const rect = stage.getBoundingClientRect();
-        const left = Math.max(0, Math.round(rect.left));
-        const right = Math.min(window.innerWidth, Math.round(rect.right));
-        const top = Math.max(0, Math.round(rect.top));
-        const bottom = Math.min(window.innerHeight, Math.round(rect.bottom));
-        const width = right - left;
-        const height = bottom - top;
-        if (width <= 1 || height <= 1) return;
-
-        const view = scenes[index];
-        view.camera.aspect = width / height;
-        view.camera.updateProjectionMatrix();
-        renderer.setViewport(left, window.innerHeight - bottom, width, height);
-        renderer.setScissor(left, window.innerHeight - bottom, width, height);
-        renderer.render(view.scene, view.camera);
+      panels.forEach((panel, index) => {
+        if (!everyPanel && !panel.near) return;
+        scenes[index].update?.(reducedMotion ? 0 : now);
+        drawPanel(panel, scenes[index]);
       });
-
-      renderer.setScissorTest(false);
-      syncState();
-      if (scheduleNext) requestFrame();
     }
 
     function requestFrame() {
-      if (canAnimate() && !frameId) frameId = requestAnimationFrame((now) => renderFrame(now));
+      if (!canAnimate() || frameId) return;
+      frameId = requestAnimationFrame((now) => {
+        frameId = 0;
+        if (!canAnimate()) return;
+        // A theme fade has to reach the panels that are offscreen too.
+        renderFrame(now, now - themeTransitionStart < THEME_DURATION + 100);
+        requestFrame();
+      });
     }
 
     function requestSingleFrame() {
-      if (disposed || !contextAvailable || document.hidden || resizeFrameId) return;
-      resizeFrameId = requestAnimationFrame((now) => {
-        resizeFrameId = 0;
-        resizeRenderer();
-        renderFrame(now, false);
-        requestFrame();
+      if (disposed || !contextAvailable || singleFrameId) return;
+      singleFrameId = requestAnimationFrame((now) => {
+        singleFrameId = 0;
+        resizePanels();
+        renderFrame(now, true);
       });
+    }
+
+    function resume() {
+      syncState();
+      requestFrame();
     }
 
     function setTheme(nextTheme) {
       const normalized = nextTheme === "dark" ? "dark" : "light";
       copyPalette(paletteFrom, palette);
       copyPalette(paletteTo, createPalette(normalized));
-      themeTransitionStart = reducedMotion ? -Infinity : performance.now();
+      // Without a running loop there is nothing to play the fade, so switch at once.
+      themeTransitionStart = canAnimate() ? performance.now() : -Infinity;
       renderer.toneMappingExposure = normalized === "dark" ? 1.08 : 0.98;
       requestSingleFrame();
     }
 
-    function handleVisibilityChange() {
-      syncState();
-      requestSingleFrame();
-      requestFrame();
-    }
-
     function handleWorkActivity(event) {
       workRendererActive = Boolean(event.detail?.active);
-      syncState();
-      requestSingleFrame();
-      requestFrame();
+      resume();
     }
 
     function handleContextLost(event) {
       event.preventDefault();
       contextAvailable = false;
       if (frameId) cancelAnimationFrame(frameId);
-      if (resizeFrameId) cancelAnimationFrame(resizeFrameId);
+      if (singleFrameId) cancelAnimationFrame(singleFrameId);
       frameId = 0;
-      resizeFrameId = 0;
+      singleFrameId = 0;
       syncState();
     }
 
-    const listObserver = new IntersectionObserver(
-      ([entry]) => {
-        listVisible = entry.isIntersecting;
-        syncState();
-        requestSingleFrame();
-        requestFrame();
+    // Start a little early so a panel is already moving when it scrolls into view.
+    const stageObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          panels.find((panel) => panel.stage === entry.target).near = entry.isIntersecting;
+        });
+        resume();
       },
-      { rootMargin: "120px 0px", threshold: 0.01 },
+      { rootMargin: "200px 0px" },
     );
-    listObserver.observe(root);
-
     const resizeObserver = new ResizeObserver(requestSingleFrame);
-    stageList.forEach((stage) => resizeObserver.observe(stage));
-    canvas.addEventListener("webglcontextlost", handleContextLost, false);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("resize", requestSingleFrame, { passive: true });
-    window.addEventListener("scroll", requestSingleFrame, { passive: true });
+    panels.forEach(({ stage }) => {
+      stageObserver.observe(stage);
+      resizeObserver.observe(stage);
+    });
+    renderer.domElement.addEventListener("webglcontextlost", handleContextLost, false);
+    document.addEventListener("visibilitychange", resume);
     window.addEventListener("jl:work-visual-activity", handleWorkActivity);
 
-    resizeRenderer();
-    renderFrame(performance.now(), false);
+    resizePanels();
+    renderFrame(performance.now(), true);
     syncState();
-    requestFrame();
 
     function dispose() {
       if (disposed) return;
       disposed = true;
       if (frameId) cancelAnimationFrame(frameId);
-      if (resizeFrameId) cancelAnimationFrame(resizeFrameId);
+      if (singleFrameId) cancelAnimationFrame(singleFrameId);
       frameId = 0;
-      resizeFrameId = 0;
+      singleFrameId = 0;
       activityState = true;
       notifyActivity();
-      listObserver.disconnect();
+      stageObserver.disconnect();
       resizeObserver.disconnect();
-      canvas.removeEventListener("webglcontextlost", handleContextLost);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("resize", requestSingleFrame);
-      window.removeEventListener("scroll", requestSingleFrame);
+      renderer.domElement.removeEventListener("webglcontextlost", handleContextLost);
+      document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("jl:work-visual-activity", handleWorkActivity);
       registry.geometries.forEach((geometry) => geometry.dispose());
       registry.materials.forEach((material) => material.dispose());
@@ -826,7 +816,6 @@ export function initCapabilityVisuals(canvas, stages, { reducedMotion = false, t
     roomEnvironment?.dispose();
     renderer?.dispose();
     root.dataset.capabilityRenderState = "fallback";
-    root.dataset.capabilityVisible = "false";
     throw error;
   }
 }

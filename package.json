@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "assets:vct22": "node scripts/vct22-assets.mjs --write",
+    "assets:resume": "pdftocairo -svg public/documents/jean-luc-peloquin-resume.pdf public/documents/jean-luc-peloquin-resume.svg",
     "generate:logo-model": "node scripts/logo-model.mjs --write",
     "check:logo-model": "node scripts/logo-model.mjs --check",
     "check:work-visuals": "node scripts/check-work-visuals.mjs",

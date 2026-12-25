@@ -20,7 +20,8 @@ const [renderer, main, artifact, html, emblemStats] = await Promise.all([
 assert.match(renderer, /const CAPABILITY_COUNT = 4;/, "Renderer must define exactly four capability states.");
 assert.equal((renderer.match(/new WebGLRenderer\(/g) ?? []).length, 1, "Capability visuals must share one WebGL renderer.");
 assert.equal((html.match(/data-capability-stage="[0-3]"/g) ?? []).length, 4, "HTML must provide four capability stages.");
-assert.equal((html.match(/data-capability-canvas/g) ?? []).length, 1, "HTML must provide one shared capability canvas.");
+assert.equal((html.match(/data-capability-canvas/g) ?? []).length, 4, "Each capability stage must hold its own canvas.");
+assert.doesNotMatch(renderer, /addEventListener\("scroll"/, "Capability canvases must scroll with the page, not chase it.");
 
 for (const builder of ["buildProductScene", "buildVisionScene", "buildDataScene", "buildInterfaceScene"]) {
   assert.match(renderer, new RegExp(`function ${builder}\\(`), `Missing ${builder}.`);

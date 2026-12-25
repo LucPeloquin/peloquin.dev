@@ -373,13 +373,15 @@
   display: none;
 }
 
-.poster-fantasy {
+.poster-sahara {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   padding: clamp(1rem, 2.5vw, 2.5rem);
   background: #1e231f;
   color: #e9efe8;
 }
 
-.fantasy-top,
+.sahara-top,
 .vision-log {
   display: flex;
   justify-content: space-between;
@@ -389,38 +391,32 @@
   font-size: 0.62rem;
 }
 
-.fantasy-top span:last-child {
-  color: var(--signal);
+.sahara-top span:last-child { color: var(--signal); }
+
+.sahara-sources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
 }
 
-.fantasy-score {
-  padding: clamp(2rem, 8vw, 7rem) 0 2rem;
-}
-
-.fantasy-score strong {
-  display: block;
+.sahara-sources strong {
   color: var(--signal);
-  font-size: clamp(4rem, 8vw, 9rem);
+  font-size: clamp(2.5rem, 6vw, 6rem);
   font-weight: 430;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.06em;
   line-height: 0.9;
 }
 
-.fantasy-score small {
-  font-family: var(--mono);
-}
-
-.fantasy-roster {
+.sahara-outputs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.3);
   border-left: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.fantasy-roster span {
+.sahara-outputs span {
   display: grid;
-  grid-template-columns: 2rem 1fr auto;
+  grid-template-columns: 2rem 1fr;
   gap: 0.6rem;
   padding: 1rem;
   border-right: 1px solid rgba(255, 255, 255, 0.3);
@@ -429,8 +425,7 @@
   font-size: 0.65rem;
 }
 
-.fantasy-roster i { color: var(--signal); font-style: normal; }
-.fantasy-roster b { font-weight: 400; opacity: 0.56; }
+.sahara-outputs i { color: var(--signal); font-style: normal; }
 
 .poster-vision {
   display: grid;
@@ -629,8 +624,6 @@
 .poster-waveform i:nth-child(5n) { background: #8c8990; }
 
 @media (max-width: 760px) {
-  .fantasy-roster { grid-template-columns: 1fr; }
-  .fantasy-score strong { font-size: 4rem; }
   .poster-fashion { grid-template-columns: 1fr 1fr 68px; }
   .poster-os { padding: 1rem 2rem; }
 }

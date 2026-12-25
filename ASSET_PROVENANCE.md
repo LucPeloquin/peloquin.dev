@@ -7,10 +7,9 @@
 
 ## First-party material
 
-- `public/documents/jean-luc-peloquin-resume.pdf` is the user-supplied résumé, published unchanged. `public/documents/jean-luc-peloquin-resume.webp` is a rendered preview of its single page for mobile viewing and browsers without an embedded PDF viewer.
+- `public/documents/jean-luc-peloquin-resume.pdf` is the user-supplied résumé, published unchanged. `public/documents/jean-luc-peloquin-resume.svg` is a vector rendering of its single page, made with Poppler (`npm run assets:resume`), and is what the site displays.
 - `public/images/jean-luc.webp` is an optimized derivative of the portrait already tracked in this repository as `images/luc.jpg`.
 - `public/images/jean-luc-current.webp` is an optimized derivative of `images/image.png`.
-- `public/images/projects/vct-fantasy-roster.svg` is an original interface mockup authored for the portfolio. All five player identities, silhouettes, prices, and projections are fictional demonstration data; it is labeled as a preview rather than a capture of live competition. No real player likeness or third-party portrait is used.
 - `public/images/projects/music-transcription.svg` is an original illustrative audio → MIDI → notation pipeline authored for the December 2023 team project. It is not an application screenshot, recording, or claim about transcription accuracy. It remains available through the “View pipeline diagram” control alongside an original procedural waveform. The waveform is illustrative and uses no recording or live transcription data.
 - `public/images/projects/broadcast-vision.webp` is an optimized derivative of [`image.png` in LucPeloquin/VCT-UI](https://github.com/LucPeloquin/VCT-UI/blob/bfa891fed0f2bb0f0312b3c061339b963f06226b/image.png). It is presented as an annotated broadcast research frame, not a claim of live model output. Broadcast/game imagery and marks belong to their respective owners.
 - `public/logo-flat.png` is the square logo supplied for this redesign and is used as the flat header mark.
@@ -19,6 +18,7 @@
 - `public/images/hero-scope.png` is the user-supplied eye-mark source. `public/images/hero-scope-3d.webp` is its transparent, web-optimized silver/graphite relief derivative, generated with OpenAI image generation from that source previously used behind the full name in the hero. The file is retained but no longer displayed. The source silhouette and negative space were treated as the shape authority.
 - The four capability-panel CSS compositions are original code and remain only as loading, WebGL, and context-loss fallbacks. `src/capability-visuals.js` replaces them with four original procedural Three.js scenes rendered through one shared context; it loads no model, texture, thumbnail, or other remote asset.
 - The eight CSS project posters are original code compositions retained only as loading, WebGL, and context-loss fallbacks for the Selected Work renderer.
+- The SAHARA Las Vegas scene is an original, illustrative composition of a generic hotel tower and connected systems. It uses no SAHARA mark, building model, screenshot, or internal data.
 - Archive Fashion Upscaler uses the original procedural segmented cloth field and shared point/line/instance buffers, allowing it to morph into adjacent project scenes. The Vagabot scene is an original procedural composition of a local inference core, memory stores, and repeating job paths.
 - `src/work-visual.js` and `src/work-visual-states.js` generate all Selected Work geometry at runtime. Their topology, platform/core, and line-field techniques substantially adapt ThreeUI Community's `nexus-topology.html`, `platform-core.html`, and `vertex-9.html` at pinned commit `fbc9b3d61b0ef4b2e93b42e4fffa617ca277429b`, under the MIT License. The complete notice and immutable source links are in `THIRD_PARTY_NOTICES.md`.
 - Reticles, UI diagrams, and the favicon wrapper are original code/SVG compositions created for this portfolio.
@@ -42,7 +42,7 @@
 
 ## Visual research only
 
-- [Aspen Search](https://www.aspensearch.com/) informed the editorial grid, sectional pacing, halftone approach, live clocks, and drawer interaction pattern. No Aspen font, logo, photograph, client mark, testimonial, source asset, or copy is redistributed.
+- [Aspen Search](https://www.aspensearch.com/) informed the editorial grid, sectional pacing, halftone approach, and drawer interaction pattern. No Aspen font, logo, photograph, client mark, testimonial, source asset, or copy is redistributed.
 - Riot Games’ [Chamber agent page](https://playvalorant.com/en-us/agents/chamber/) and the community [Tour De Force reference page](https://valorant.fandom.com/wiki/Tour_De_Force) were visual research for the earlier direction only. The shipped object is generated from the user-supplied mark and uses no Riot model, texture, audio, or game file.
 
 VALORANT and Tour De Force are trademarks or creative properties of Riot Games. This personal portfolio is not affiliated with or endorsed by Riot Games, Aspen Search, or the referenced sites.
