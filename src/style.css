@@ -340,7 +340,7 @@ html.booting .reticle { animation-play-state: paused; }
 }
 .hero-role { margin-top: 24px; font-size: 20px; line-height: 28px; }
 .hero-intro { max-width: 34em; margin-top: 12px; color: var(--secondary); font-size: 18px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
 
 /* The artwork runs to the window edge and its left edge slips, like a cut between two frames. */
 .artifact-stage {
@@ -397,14 +397,19 @@ html.booting .reticle { animation-play-state: paused; }
 .practice {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: 6fr 4fr 2fr;
+  grid-template-columns: 4fr 3fr 3fr 2fr;
   gap: 48px;
   padding-block: 24px 32px;
   border-top: 1px solid var(--line);
   font-size: 15px;
   line-height: 24px;
 }
-.practice h2 { font-size: inherit; line-height: inherit; }
+.practice h2 { margin-bottom: 8px; font-size: 16px; font-weight: 600; line-height: inherit; }
+.practice .run-in { text-wrap: pretty; }
+
+@media (max-width: 1100px) {
+  .practice { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+}
 
 /* Career highlights */
 
